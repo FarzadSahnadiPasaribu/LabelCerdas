@@ -57,3 +57,20 @@ Repo root is `d:\pengenalanpola\labelcerdas` (team choice).
   warning, not an error; cross-category duplicates are errors.
 - Known limitation (for the team to extend the seed): plural/inflected forms such as `eggs` are not
   matched (4-char terms need an exact or near-exact match).
+
+## D7 — Phase 2 OCR verification & Windows workarounds (2026-11-23)
+- **Coexistence:** `paddlepaddle==3.3.1`, `paddleocr==3.7.0`, `easyocr==1.7.2`, and `torch==2.15.0`
+  install and run together in a single Python 3.12.6 `.venv` on Windows (no split environment needed).
+- **PaddleOCR 3.7.0 API (verified against installed package):**
+  - Latin recognition model selected via `PaddleOCR(text_recognition_model_name="latin_PP-OCRv5_mobile_rec", ...)`.
+  - Default detector loaded by PaddleOCR 3.7.0 is `PP-OCRv6_medium_det`; both actual loaded model
+    names (`det+rec`) are introspected from `paddlex_pipeline._pipeline` and recorded in `OcrResult.model_name` and logs.
+  - Orientation/unwarping options (`use_doc_orientation_classify`, `use_doc_unwarping`,
+    `use_textline_orientation`) are exposed as constructor flags and default to `False` (FR-OCR-04).
+  - **Windows oneDNN bug:** PaddlePaddle 3.3.1 raises `NotImplementedError: ConvertPirAttribute2RuntimeAttribute not support [pir::ArrayAttribute<pir::DoubleAttribute>]`
+    under oneDNN on CPU. Setting `enable_mkldnn=False` resolves it cleanly (default in `PaddleOcrEngine`, configurable).
+- **EasyOCR 1.7.2:** uses `languages=("id", "en")`, `gpu=False`, respects `EASYOCR_MODULE_PATH`
+  (or explicit `model_storage_directory`) so model weights can live on `D:\ocr-models\easyocr`.
+- **Model caches on D: drive:** because C: is nearly full on the dev machine, set
+  `PADDLE_PDX_CACHE_HOME=D:\ocr-models\paddlex`, `EASYOCR_MODULE_PATH=D:\ocr-models\easyocr`,
+  and `TORCH_HOME=D:\ocr-models\torch`.
