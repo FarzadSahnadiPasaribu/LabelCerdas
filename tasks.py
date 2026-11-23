@@ -24,7 +24,7 @@ def setup() -> None:
 
 
 def check() -> None:
-    run(*UV, "run", "ruff", "check", "src", "tests", "tasks.py")
+    run(*UV, "run", "ruff", "check", "src", "app", "tests", "tasks.py")
     run(*UV, "run", "mypy")
     run(*UV, "run", "pytest", "--cov", "--cov-report=term-missing")
 

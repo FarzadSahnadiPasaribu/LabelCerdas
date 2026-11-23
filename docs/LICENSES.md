@@ -1,3 +1,29 @@
-# Dependency Licenses
+# Dependency Licenses (NFR-08)
 
-To be completed once versions are locked (see DECISIONS.md). Verify each license from the package metadata.
+Verified directly from installed package metadata (`uv.lock`, 2026-11-23).
+
+| Package | Version | License |
+|---|---|---|
+| pydantic | 2.14.4 | MIT |
+| rapidfuzz | 3.14.6 | MIT |
+| numpy | 2.3.5 | BSD-3-Clause |
+| opencv-python-headless | 5.1.0.95 | Apache-2.0 |
+| pillow | 13.0.0 | MIT-CMU |
+| typer | 0.29.2 | MIT |
+| pyyaml | 6.0.2 | MIT |
+| pandas | 3.1.1 | BSD-3-Clause |
+| matplotlib | 3.11.2 | PSF-based (Matplotlib License) |
+| streamlit | 1.67.0 | Apache-2.0 |
+| paddlepaddle | 3.3.1 | Apache-2.0 |
+| paddleocr | 3.7.0 | Apache-2.0 |
+| easyocr | 1.7.2 | Apache-2.0 |
+| torch | 2.15.0 | BSD-3-Clause / Apache-2.0 (SPDX expression) |
+| pytest | 9.2.0 | MIT |
+| ruff | 0.17.6 | MIT |
+| mypy | 2.4.1 | MIT |
+| jiwer | 4.0.0 | Apache-2.0 |
+
+## Dataset Licenses (§8.5)
+- **Local packaging photos (`source="local"`):** owned by the team; must not contain faces/people.
+- **Open Food Facts (`source="off"`):** database under ODbL, images generally CC BY-SA (verify per-image license on OFF before public redistribution).
+- **Synthetic data (`source="synthetic"`):** generated locally for smoke tests only; never mixed with real metrics.

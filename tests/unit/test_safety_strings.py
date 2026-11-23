@@ -24,6 +24,7 @@ from labelcerdas.models import OcrLine, OcrResult
 from labelcerdas.preprocess import PreprocConfig
 
 SRC_DIR = Path(__file__).resolve().parents[2] / "src" / "labelcerdas"
+APP_DIR = Path(__file__).resolve().parents[2] / "app"
 
 EXPECTED_VERBATIM_DISCLAIMER = (
     "LabelCerdas hanyalah alat bantu penapis awal, bukan jaminan produk bebas alergen. "
@@ -65,20 +66,21 @@ def test_approved_disclaimers_and_constants_pass_scanner() -> None:
 
 
 def test_all_source_string_literals_free_of_safety_claims() -> None:
-    """Scan Python string literals in src/labelcerdas (excluding test/scanner regex definitions)."""
+    """Scan Python string literals in src/labelcerdas and app/ (FR-OUT-04)."""
     skip_files = {
         "constants.py"
     }  # constants.py itself holds the regex patterns and is tested above
-    for py_file in SRC_DIR.rglob("*.py"):
-        if py_file.name in skip_files:
-            continue
-        tree = ast.parse(py_file.read_text(encoding="utf-8"))
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Constant) and isinstance(node.value, str):
-                hits = find_forbidden_claims(node.value)
-                assert not hits, (
-                    f"{py_file.name}:{node.lineno} has forbidden {hits}: {node.value!r}"
-                )
+    for root in (SRC_DIR, APP_DIR):
+        for py_file in root.rglob("*.py"):
+            if py_file.name in skip_files:
+                continue
+            tree = ast.parse(py_file.read_text(encoding="utf-8"))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                    hits = find_forbidden_claims(node.value)
+                    assert not hits, (
+                        f"{py_file.name}:{node.lineno} has forbidden {hits}: {node.value!r}"
+                    )
 
 
 def test_analyzer_outputs_never_contain_forbidden_claims(lex: Lexicon) -> None:

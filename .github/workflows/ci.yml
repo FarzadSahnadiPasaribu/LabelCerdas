@@ -6,7 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3
-      - run: uv sync --extra dev
-      - run: uv run ruff check src tests tasks.py
+      - run: uv sync --extra dev --extra app
+      - run: uv run ruff check src app tests tasks.py
       - run: uv run mypy
       - run: uv run pytest
