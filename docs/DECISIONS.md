@@ -34,3 +34,26 @@ running uv. Not needed on a normal machine.
 
 ## D5 â€” Repo location
 Repo root is `d:\pengenalanpola\labelcerdas` (team choice).
+
+## D6 — Phase 1 matching assumptions (2026-11-23)
+- **Fuzzy matching is per single token against single-token lexicon entries.** Multi-token fuzzy
+  would make `sosu skim` match `susu skim` (plain sim 0.889 -> REVIEW), contradicting Appendix G
+  row 2 (plain mode must give NOT_FOUND). Consequence: typos inside multi-word terms are only
+  caught via their single-token parts. Revisit if error analysis shows misses.
+- Exact matching runs first and consumes tokens (longest-match-wins, exclusions consume text).
+  Fuzzy compares against exclusions too; on a tie a real term beats an exclusion.
+- Fuzzy needs token length >= `fuzzy_min_len` (3, in config), alphabetic only, length window +-2.
+- **Tiers:** ambiguous term or OCR conf < `ocr_conf_low` -> REVIEW (also for exact matches);
+  fuzzy sim < `t_high` -> REVIEW; `roi_found=False` downgrades DETECTED to REVIEW (PRD 7.7).
+- **Statements:** MAY_CONTAIN/CONTAINS persist until the next cue or '.'; FREE_FROM is narrow
+  (rest of its phrase + conjunction-chained phrases; a comma ends it) to protect Recall. A trailing
+  `free` token marks the preceding match FREE_FROM. FREE_FROM evidence has tier NOT_FOUND and
+  the category reports `statement=FREE_FROM` (informative only).
+- **Normalization:** hyphen at a line end is always joined (typographic wrap). Space-split words
+  merge only if the result is a lexicon word. Digit fixes (0,1,3,5,8 -> o,l/i,e,s,b) apply only if
+  the fixed word is in the lexicon vocabulary; `eNNN`, `insNNN`, lexicon words with digits (`so2`)
+  are protected. `3 -> e` was added beyond the PRD list (needed by Appendix G row 14).
+- Lexicon check: spelling variants that normalize identically (`non-dairy` vs `non dairy`) are a
+  warning, not an error; cross-category duplicates are errors.
+- Known limitation (for the team to extend the seed): plural/inflected forms such as `eggs` are not
+  matched (4-char terms need an exact or near-exact match).

@@ -11,6 +11,8 @@ match:
   ocr_conf_low: 0.60
   use_statement: true
   use_exclusions: true
+  fuzzy: true              # false = exact only (ablation a)
+  fuzzy_min_len: 3         # shortest token that may be fuzzy-matched
 eval:
   seed: 42
   bootstrap_n: 1000

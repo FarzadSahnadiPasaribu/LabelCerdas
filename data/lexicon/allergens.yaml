@@ -1,0 +1,89 @@
+version: "0.1-seed"
+meta:
+  source: "Peraturan BPOM No. 31 Tahun 2018 (verifikasi tim) + perluasan manual"
+  status: "SEED - wajib divalidasi tim"
+
+categories:
+  susu:
+    display: "Susu dan produk turunannya"
+    terms: [susu, susu bubuk, susu skim, susu murni, susu full cream, protein susu, lemak susu,
+            milk, milk powder, skim milk, whole milk, milk protein, milk fat, butterfat,
+            laktosa, lactose, kasein, casein, kaseinat, caseinate, natrium kaseinat, sodium caseinate,
+            whey, whey protein, protein whey, laktalbumin, laktoglobulin, lactalbumin,
+            mentega, butter, ghee, keju, cheese, krim, cream, yoghurt, yogurt, kefir]
+    ambiguous: [krimer, krim nabati, non dairy creamer, non-dairy creamer, creamer, perisa susu, flavor susu, milk flavour]
+
+  telur:
+    display: "Telur dan produk turunannya"
+    terms: [telur, putih telur, kuning telur, bubuk telur, tepung telur, egg, egg white, egg yolk, egg powder,
+            albumin, ovalbumin, ovomukoid, lisozim, lysozyme, lesitin telur, egg lecithin,
+            mayones, mayonnaise, mayonaise]
+    ambiguous: []
+
+  ikan:
+    display: "Ikan dan produk turunannya"
+    terms: [ikan, fish, tuna, salmon, tongkol, ikan teri, teri, anchovy, sarden, sardine, makarel, mackerel,
+            cod, surimi, kaldu ikan, saus ikan, kecap ikan, fish sauce, minyak ikan, fish oil,
+            gelatin ikan, fish gelatin, ekstrak ikan]
+    ambiguous: []
+
+  krustasea:
+    display: "Krustasea dan produk turunannya"
+    terms: [krustasea, crustacean, crustaceans, udang, shrimp, prawn, kepiting, crab, rajungan, lobster,
+            krill, ebi, udang kering, terasi, belacan, pasta udang, shrimp paste, kaldu udang, ekstrak udang]
+    ambiguous: []
+
+  kacang_tanah:
+    display: "Kacang tanah dan produk turunannya"
+    terms: [kacang tanah, peanut, peanuts, groundnut, minyak kacang tanah, peanut oil, arachis oil,
+            mentega kacang, peanut butter, selai kacang, pasta kacang, bumbu kacang]
+    ambiguous: [kacang, nuts, nut, kacang-kacangan]
+
+  kacang_pohon:
+    display: "Kacang pohon (tree nuts) dan produk turunannya"
+    terms: [kacang pohon, tree nut, tree nuts, almond, kacang almond, badam, susu almond, almond milk,
+            hazelnut, kacang hazel, walnut, kenari, cashew, kacang mete, mete, jambu mete,
+            pistachio, pistasio, macadamia, makadamia, pecan, brazil nut, kacang brazil, marzipan]
+    ambiguous: [kemiri, candlenut]
+
+  kedelai:
+    display: "Kedelai dan produk turunannya"
+    terms: [kedelai, soya, soy, soybean, soybeans, protein kedelai, soy protein, isolat protein kedelai,
+            lesitin kedelai, soy lecithin, tepung kedelai, minyak kedelai, soybean oil,
+            susu kedelai, soy milk, tempe, tahu, tofu, kecap, kecap manis, kecap asin, soy sauce,
+            tauco, miso, edamame]
+    ambiguous: [lesitin, lecithin, ins 322, e322, protein nabati, vegetable protein, hydrolyzed vegetable protein, hvp]
+
+  gluten:
+    display: "Serealia mengandung gluten dan produk turunannya"
+    terms: [gluten, gandum, wheat, tepung terigu, terigu, tepung gandum, wheat flour, gandum utuh, whole wheat,
+            rye, gandum hitam, barley, jelai, oat, oats, havermut, malt, malt barley, ekstrak malt, malt extract,
+            spelt, semolina, durum, couscous, seitan, bulgur, kamut, triticale, pati gandum, wheat starch,
+            protein gandum, wheat protein]
+    ambiguous: [tepung, flour, tepung roti, tepung panir, breadcrumb, breadcrumbs, panir]
+
+  sulfit:
+    display: "Sulfit (kadar tertentu)"
+    terms: [sulfit, sulfite, sulphite, sulfur dioksida, sulfur dioxide, sulphur dioxide, so2,
+            natrium sulfit, natrium bisulfit, natrium metabisulfit, kalium metabisulfit, kalium bisulfit,
+            kalsium sulfit, sodium metabisulfite, potassium metabisulfite,
+            ins 220, ins 221, ins 222, ins 223, ins 224, ins 226, ins 227, ins 228,
+            e220, e221, e222, e223, e224, e226, e227, e228]
+    ambiguous: []
+    note: "Ambang kadar tidak dapat diverifikasi dari teks. Selalu sertakan catatan ini pada keluaran."
+
+# Frasa yang mengonsumsi rentang teks tanpa menandai alergen (longest-match-wins)
+exclusions:
+  [mentega kakao, cocoa butter, kacang hijau, kacang merah, kacang polong, kacang panjang, kacang hitam,
+   tepung beras, tepung ketan, tepung tapioka, tepung jagung, tepung sagu, tepung kentang, rice flour,
+   pati jagung, pati singkong, pati tapioka, corn starch, tapioca starch, potato starch,
+   kelapa, santan, coconut, coconut milk, minyak kelapa]
+
+# Penanda jenis pernyataan (FR-STMT)
+cues:
+  may_contain: [dapat mengandung, mungkin mengandung, bisa mengandung, mengandung jejak, jejak,
+                diproduksi di fasilitas yang juga mengolah, diproduksi pada lini yang sama,
+                diproses di fasilitas, may contain, might contain, traces of,
+                produced in a facility, processed in a facility that also, manufactured on shared equipment]
+  free_from:   [bebas, tanpa, tidak mengandung, free from, free of, "-free", gluten free, dairy free]
+  contains:    [mengandung, contains, informasi alergen, allergen information, peringatan alergi]
