@@ -89,3 +89,18 @@ Repo root is `d:\pengenalanpola\labelcerdas` (team choice).
 - **Safety scanner (`constants.py`, `test_safety_strings.py`):** AST-scans `src/labelcerdas` string
   literals and live `AnalysisResult` outputs to forbid standalone "aman", "bebas alergen", and
   "tidak mengandung alergen" outside the verbatim FR-OUT-03 disclaimer and S1 empty-result message.
+
+## D9 — Phase 4 data & evaluation design (2026-11-23)
+- **Validation-only model/threshold selection:** `run_experiments` picks the best `(engine, preproc)`
+  and tunes `(t, t_high, ocr_conf_low)` strictly on `val` records (`tune_thresholds` rejects any
+  `split == "test"` record), then freezes and evaluates `test` once (FR-EVAL-07).
+- **Fast exact tuning:** `tune_thresholds` runs `find_evidence` once per distinct `t` and sweeps
+  `(t_high, ocr_conf_low)` by re-tiering cached evidence (mathematically identical to full re-runs,
+  ~30x faster).
+- **Synthetic isolation (FR-SYN-03):** `validate_dataset` rejects mixing `synthetic` with `local`
+  or `off`; `run_experiments` automatically redirects synthetic outputs to `reports/synthetic/` and
+  stamps `SYNTHETIC_BANNER` at the top of `REPORT.md`. `reports/synthetic/` is gitignored.
+- **Statistics:** pure Python/NumPy product-level cluster bootstrap (`B=1000`) and paired two-sided
+  Wilcoxon signed-rank test (with tie correction) keep `eval/` free of heavy dependencies.
+- **Error analysis:** heuristic initial cause tags from the 8 PRD FR-EVAL-08 labels are assigned
+  automatically and saved alongside cropped ROI thumbnails for manual review.

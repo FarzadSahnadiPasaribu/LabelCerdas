@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import subprocess
 import sys
+from pathlib import Path
 
 UV = [sys.executable, "-m", "uv"]
 
@@ -36,8 +37,89 @@ def app() -> None:
     run(*UV, "run", "streamlit", "run", "app/main.py")
 
 
-def not_yet(name: str) -> None:
-    print(f"[{name}] belum diimplementasikan (fase berikutnya, lihat PRD 13).")
+def synth() -> None:
+    run(*UV, "run", "labelcerdas", "synth", "--n", "200", "--seed", "42", "--out", "data/synthetic")
+
+
+def data_validate() -> None:
+    run(*UV, "run", "labelcerdas", "lexicon", "check")
+    if any(Path("data/annotations").glob("*.json")):
+        run(
+            *UV,
+            "run",
+            "labelcerdas",
+            "data",
+            "validate",
+            "--annotations",
+            "data/annotations",
+            "--images",
+            "data/raw",
+        )
+    elif any(Path("data/synthetic/annotations").glob("*.json")):
+        run(
+            *UV,
+            "run",
+            "labelcerdas",
+            "data",
+            "validate",
+            "--annotations",
+            "data/synthetic/annotations",
+            "--images",
+            "data/synthetic/images",
+        )
+    else:
+        print(
+            "Belum ada data anotasi (jalankan `python tasks.py synth` atau isi data/annotations/)."
+        )
+
+
+def experiments() -> None:
+    if any(Path("data/annotations").glob("*.json")):
+        run(
+            *UV,
+            "run",
+            "labelcerdas",
+            "experiments",
+            "--annotations",
+            "data/annotations",
+            "--images",
+            "data/raw",
+            "--out",
+            "reports",
+            "--write-e-best",
+        )
+    else:
+        if not any(Path("data/synthetic/annotations").glob("*.json")):
+            run(
+                *UV,
+                "run",
+                "labelcerdas",
+                "synth",
+                "--n",
+                "20",
+                "--seed",
+                "42",
+                "--out",
+                "data/synthetic",
+            )
+        run(
+            *UV,
+            "run",
+            "labelcerdas",
+            "experiments",
+            "--annotations",
+            "data/synthetic/annotations",
+            "--images",
+            "data/synthetic/images",
+            "--engines",
+            "paddle",
+            "--preprocs",
+            "A,D",
+            "--bootstrap-n",
+            "200",
+            "--out",
+            "reports/synthetic",
+        )
 
 
 TASKS = {
@@ -45,9 +127,9 @@ TASKS = {
     "check": check,
     "test-ocr": test_ocr,
     "app": app,
-    "synth": lambda: not_yet("synth"),
-    "data-validate": lambda: not_yet("data-validate"),
-    "experiments": lambda: not_yet("experiments"),
+    "synth": synth,
+    "data-validate": data_validate,
+    "experiments": experiments,
 }
 
 if __name__ == "__main__":
