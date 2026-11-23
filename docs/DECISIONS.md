@@ -74,3 +74,18 @@ Repo root is `d:\pengenalanpola\labelcerdas` (team choice).
 - **Model caches on D: drive:** because C: is nearly full on the dev machine, set
   `PADDLE_PDX_CACHE_HOME=D:\ocr-models\paddlex`, `EASYOCR_MODULE_PATH=D:\ocr-models\easyocr`,
   and `TORCH_HOME=D:\ocr-models\torch`.
+
+## D8 — Phase 3 ROI, Analyzer & safety conventions (2026-11-23)
+- **Two-column detection (`roi.py`):** a vertical split gutter is accepted only when both left and
+  right sides have >= 2 distinct vertically-overlapping rows, gap >= 1.2 * median box height, and
+  no box inside the columns' vertical band crosses the split (headers/footers above/below are kept).
+- **Bilingual & separated allergen boxes:** ROI re-opens on subsequent start anchors (e.g.
+  `Komposisi:` ... `Diproduksi oleh` ... `Ingredients:`) and always includes any line matching an
+  allergen-statement anchor anywhere in the image, plus the next line if the anchor is a standalone
+  header (e.g. `Informasi Alergen:`).
+- **Highlight coordinate space (`analyze.py`):** when preprocessing includes geometric transforms
+  (`deskew`, `perspective_roi`, `resize`), highlights are drawn on the geometrically transformed
+  non-binarized image so bounding boxes align with OCR output while staying legible.
+- **Safety scanner (`constants.py`, `test_safety_strings.py`):** AST-scans `src/labelcerdas` string
+  literals and live `AnalysisResult` outputs to forbid standalone "aman", "bebas alergen", and
+  "tidak mengandung alergen" outside the verbatim FR-OUT-03 disclaimer and S1 empty-result message.
