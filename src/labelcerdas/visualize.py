@@ -5,7 +5,7 @@ from __future__ import annotations
 import cv2
 import numpy as np
 
-from labelcerdas.models import AnalysisResult, Statement, Tier
+from labelcerdas.models import AnalysisResult, Evidence, Point, Statement, Tier
 from labelcerdas.preprocess.pipeline import to_bgr
 
 # High-contrast BGR colors paired with distinct text/icon prefixes (never color-only).
@@ -19,12 +19,25 @@ _TIER_PREFIX: dict[Tier, str] = {
     Tier.REVIEW: "[?] PERLU DICEK",
 }
 
+_TIER_RANK = {Tier.NOT_FOUND: 0, Tier.REVIEW: 1, Tier.DETECTED: 2}
 
-def _box_label(category: str, tier: Tier, statement: Statement) -> str:
-    prefix = _TIER_PREFIX[tier]
-    if statement is Statement.MAY_CONTAIN:
-        return f"{prefix} (JEJAK): {category}"
-    return f"{prefix}: {category}"
+
+def format_box_label(evidences: list[Evidence]) -> str:
+    """Combine all allergens sharing one OCR box so none are hidden by overdraw."""
+    groups: dict[tuple[Tier, Statement], list[str]] = {}
+    for ev in evidences:
+        key = (ev.tier, ev.statement)
+        cats = groups.setdefault(key, [])
+        if ev.category not in cats:
+            cats.append(ev.category)
+    ordered_keys = sorted(groups, key=lambda k: (-_TIER_RANK[k[0]], k[1].value))
+    parts: list[str] = []
+    for tier, stmt in ordered_keys:
+        prefix = _TIER_PREFIX[tier]
+        if stmt is Statement.MAY_CONTAIN:
+            prefix = f"{prefix} (JEJAK)"
+        parts.append(f"{prefix}: {', '.join(groups[(tier, stmt)])}")
+    return " | ".join(parts)
 
 
 def draw_highlights(image: np.ndarray, result: AnalysisResult) -> np.ndarray:
@@ -33,33 +46,32 @@ def draw_highlights(image: np.ndarray, result: AnalysisResult) -> np.ndarray:
     overlay = canvas.copy()
     h, w = canvas.shape[:2]
 
-    # Collect active evidences sorted so DETECTED renders on top of REVIEW.
-    items = [
-        ev
-        for cat in result.categories
-        for ev in cat.evidences
-        if ev.tier in (Tier.DETECTED, Tier.REVIEW) and ev.boxes
-    ]
-    items.sort(key=lambda e: 0 if e.tier is Tier.REVIEW else 1)
+    # Group active evidences by OCR box so multiple allergens on one line never occlude each other.
+    by_box: dict[tuple[Point, ...], list[Evidence]] = {}
+    for cat in result.categories:
+        for ev in cat.evidences:
+            if ev.tier not in (Tier.DETECTED, Tier.REVIEW):
+                continue
+            for box in ev.boxes:
+                by_box.setdefault(tuple(box), []).append(ev)
 
     labels_to_draw: list[tuple[int, int, str, tuple[int, int, int]]] = []
-    for ev in items:
-        color = _TIER_COLOR[ev.tier]
-        thickness = 3 if ev.tier is Tier.DETECTED else 2
-        label = _box_label(ev.category, ev.tier, ev.statement)
-        for box in ev.boxes:
-            pts = np.round(np.asarray(box, dtype=np.float32)).astype(np.int32).reshape(-1, 1, 2)
-            cv2.fillPoly(overlay, [pts], color)
-            cv2.polylines(canvas, [pts], True, color, thickness, cv2.LINE_AA)
-            x0 = int(np.clip(pts[:, 0, 0].min(), 2, max(2, w - 10)))
-            y0 = int(np.clip(pts[:, 0, 1].min(), 22, max(22, h - 4)))
-            labels_to_draw.append((x0, y0, label, color))
+    for box_key, evs in by_box.items():
+        top_tier = max((e.tier for e in evs), key=lambda t: _TIER_RANK[t])
+        color = _TIER_COLOR[top_tier]
+        thickness = 3 if top_tier is Tier.DETECTED else 2
+        pts = np.round(np.asarray(box_key, dtype=np.float32)).astype(np.int32).reshape(-1, 1, 2)
+        cv2.fillPoly(overlay, [pts], color)
+        cv2.polylines(canvas, [pts], True, color, thickness, cv2.LINE_AA)
+        x0 = int(np.clip(pts[:, 0, 0].min(), 2, max(2, w - 10)))
+        y0 = int(np.clip(pts[:, 0, 1].min(), 22, max(22, h - 4)))
+        labels_to_draw.append((x0, y0, format_box_label(evs), color))
 
-    if items:
+    if by_box:
         cv2.addWeighted(overlay, 0.18, canvas, 0.82, 0.0, canvas)
 
     font = cv2.FONT_HERSHEY_SIMPLEX
-    scale = max(0.45, min(0.75, w / 1100.0))
+    scale = max(0.45, min(0.70, w / 1200.0))
     for x0, y0, text, color in labels_to_draw:
         (tw, th), baseline = cv2.getTextSize(text, font, scale, 1)
         pad = 3
@@ -78,7 +90,7 @@ def draw_highlights(image: np.ndarray, result: AnalysisResult) -> np.ndarray:
             cv2.LINE_AA,
         )
 
-    # Accessible footer legend bar (text + color chips, no safety claims).
+    # Accessible footer legend bar (text + icon markers, no safety claims).
     bar_h = 34
     bar = np.full((bar_h, w, 3), 245, dtype=np.uint8)
     legend = "[!] TERDETEKSI   |   [?] PERLU DICEK   |   Penapis awal - wajib baca label asli"

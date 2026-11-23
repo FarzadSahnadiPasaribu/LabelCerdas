@@ -110,6 +110,19 @@ def test_analyzer_low_ocr_conf_warns_and_reviews() -> None:
     assert by_cat["susu"].tier is Tier.REVIEW
 
 
+def test_format_box_label_combines_multiple_allergens_on_same_box() -> None:
+    from labelcerdas.visualize import format_box_label
+
+    lines = [_line("Komposisi: tepung terigu, susu bubuk, lesitin", 10, 20, 420, 45, 0.95)]
+    res = Analyzer(StubOcrEngine(lines), preproc_config=PreprocConfig(name="A_none")).analyze(
+        _sharp_image()
+    )
+    evs = [ev for c in res.categories for ev in c.evidences if ev.tier is not Tier.NOT_FOUND]
+    label = format_box_label(evs)
+    assert "susu" in label and "gluten" in label and "kedelai" in label
+    assert "[!] TERDETEKSI" in label and "[?] PERLU DICEK" in label
+
+
 def test_draw_highlights_no_findings_still_adds_legend() -> None:
     lines = [_line("Komposisi: air, gula, garam", 10, 20, 260, 45, 0.95)]
     analyzer = Analyzer(StubOcrEngine(lines), preproc_config=PreprocConfig(name="A_none"))
