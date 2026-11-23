@@ -1,0 +1,18 @@
+engine: paddle            # paddle | easyocr
+preproc: D_clahe_deglare_deskew
+max_side: 2000
+match:
+  distance: weighted      # plain | weighted
+  t: 0.80
+  t_high: 0.90
+  t_short: 0.90
+  t_short_weighted: 0.85
+  short_len: 5
+  ocr_conf_low: 0.60
+  use_statement: true
+  use_exclusions: true
+eval:
+  seed: 42
+  bootstrap_n: 1000
+  recall_target: 0.95
+  split: {val: 0.4, test: 0.6, group_by: product_id}

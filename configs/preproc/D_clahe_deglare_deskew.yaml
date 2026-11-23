@@ -1,0 +1,5 @@
+steps:
+  - {name: glare_reduction, method: clahe_L, clip_limit: 2.0, tile: [8, 8], saturated_thresh: 245}
+  - {name: deskew, method: min_area_rect, max_angle: 20}
+  - {name: denoise, method: none}
+binarize: none

@@ -1,0 +1,2 @@
+engines: [paddle, easyocr]
+preprocs: [A_none, B_gray_otsu, C_gray_adaptive, D_clahe_deglare_deskew, E_best]
