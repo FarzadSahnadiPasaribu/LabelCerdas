@@ -104,3 +104,17 @@ Repo root is `d:\pengenalanpola\labelcerdas` (team choice).
   Wilcoxon signed-rank test (with tie correction) keep `eval/` free of heavy dependencies.
 - **Error analysis:** heuristic initial cause tags from the 8 PRD FR-EVAL-08 labels are assigned
   automatically and saved alongside cropped ROI thumbnails for manual review.
+
+## D10 — Multi-page Landing + Scanner integration & Streamlit pin (2026-11-25)
+- **Architecture (Opsi A):** `app/main.py` uses `st.navigation([beranda, pindai], position="hidden")`
+  so `/` serves the static landing page (`app/pages/beranda.py` -> `app/ui/landing/{landing.css, landing.html}`
+  via `st.html(Path)`), and `/pindai` serves the interactive scanner (`app/pages/pindai.py`) with zero
+  changes to `src/labelcerdas/*`.
+- **DOMPurify finding on `st.html`:** `streamlit==1.67.0` calls `DOMPurify.sanitize` with
+  `{ USE_PROFILES: { html: true }, FORCE_BODY: true }`, which strips inline `<svg>` tags while
+  preserving `<img src="/app/static/icons/*.svg">`, `<details>/<summary>`, `@font-face`, `@keyframes`,
+  `<input type="checkbox">` + `<label for="...">`, and same-tab `<a href="/pindai">` links.
+- **Version pin:** `streamlit==1.67.0` is pinned in `pyproject.toml` (`[project.optional-dependencies].app`)
+  and `uv.lock` so `st.html` sanitization and `:has(#lc-landing-root)` container selectors remain deterministic.
+- **Self-hosted fonts:** added SIL OFL 1.1 `Archivo` variable (`wdth` + `wght`) and `IBM Plex Mono`
+  (`.woff2`, no new Python/JS runtime dependencies).

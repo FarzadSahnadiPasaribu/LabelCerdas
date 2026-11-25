@@ -1,0 +1,491 @@
+<div id="lc-landing-root">
+  <div class="lp-top-strip" role="note">
+    <div class="lp-top-strip-inner">
+      LabelCerdas adalah alat bantu penapis awal, bukan jaminan. Baca selalu label asli.
+    </div>
+  </div>
+
+  <header class="lp-header">
+    <div class="lp-header-inner">
+      <a class="lp-brand" href="/">
+        <img src="/app/static/icons/brand-mark.svg" width="28" height="28" alt="">
+        <span class="lp-disp lp-brand-word">LabelCerdas</span>
+      </a>
+      <nav class="lp-nav" aria-label="Navigasi utama">
+        <a class="lp-nav-link" href="#apa-itu">Apa itu LabelCerdas</a>
+        <a class="lp-nav-link" href="#alergen">Alergen</a>
+        <a class="lp-nav-link" href="#cara-kerja">Cara kerja</a>
+        <a class="lp-nav-link" href="#batasan">Batasan</a>
+        <a class="lp-nav-link" href="#tanya-jawab">Tanya jawab</a>
+        <a class="lp-btn-primary lp-btn-header" href="/pindai">Buka aplikasi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten-utama">
+    <!-- HERO -->
+    <section class="lp-hero">
+      <div class="lp-wrap lp-hero-grid">
+        <div>
+          <h1 class="lp-disp lp-h1">Baca label.<br>Kenali alergennya.</h1>
+          <p class="lp-hero-lead">
+            LabelCerdas membaca foto label kemasan makanan lalu menandai istilah alergen yang tertulis di komposisi, termasuk yang terbaca keliru karena pantulan cahaya atau tulisan kecil.
+          </p>
+          <div class="lp-hero-actions">
+            <a class="lp-btn-primary" href="/pindai">Coba pindai label</a>
+            <a class="lp-link-secondary" href="#alergen">Apa itu alergen pangan</a>
+          </div>
+          <p class="lp-hero-note">
+            Prototipe penelitian mahasiswa Ilmu Komputer, Universitas Negeri Medan.
+          </p>
+        </div>
+
+        <div class="lp-demo-shell">
+          <input type="checkbox" id="ulang" class="lp-replay-toggle" aria-label="Ulangi peragaan pemindaian">
+          <div class="lp-demo">
+            <div class="lp-sheet">
+              <div class="lp-scan-beam" aria-hidden="true"></div>
+              <div class="lp-sheet-meta">
+                <span>Wafer krim vanila, 120 g (contoh label fiktif)</span>
+              </div>
+              <p class="lp-sheet-body">
+                <strong>Komposisi:</strong>
+                <span class="lp-mark lp-mark-det lp-m1">tepung terigu</span>, gula, minyak nabati (sawit),
+                <span class="lp-glare-wrap"><span class="lp-mark lp-mark-rev lp-m2">susu bubuk</span><span class="lp-glare-streak" aria-hidden="true"></span></span>,
+                <span class="lp-mark lp-mark-det lp-m3">lesitin kedelai</span>, garam, pengembang (natrium bikarbonat), perisa vanila.
+                <strong>Mengandung alergen, lihat daftar bahan yang dicetak tebal.</strong>
+                Diproduksi menggunakan peralatan yang juga memproses
+                <span class="lp-mark lp-mark-det lp-m4">telur</span>.
+              </p>
+            </div>
+
+            <div class="lp-demo-results" role="list" aria-label="Contoh hasil penandaan">
+              <div class="lp-demo-row lp-r1" role="listitem">
+                <img class="lp-demo-icon" src="/app/static/icons/status-detected.svg" width="20" height="20" alt="">
+                <div class="lp-demo-head">
+                  <span class="lp-disp lp-demo-cat">Gluten</span>
+                  <span class="lp-status-tag lp-status-det">Terdeteksi</span>
+                </div>
+                <p class="lp-demo-desc">Tertulis sebagai “tepung terigu”.</p>
+              </div>
+
+              <div class="lp-demo-row lp-r2" role="listitem">
+                <img class="lp-demo-icon" src="/app/static/icons/status-detected.svg" width="20" height="20" alt="">
+                <div class="lp-demo-head">
+                  <span class="lp-disp lp-demo-cat">Kedelai</span>
+                  <span class="lp-status-tag lp-status-det">Terdeteksi</span>
+                </div>
+                <p class="lp-demo-desc">Tertulis sebagai “lesitin kedelai”.</p>
+              </div>
+
+              <div class="lp-demo-row lp-r3" role="listitem">
+                <img class="lp-demo-icon" src="/app/static/icons/status-detected.svg" width="20" height="20" alt="">
+                <div class="lp-demo-head">
+                  <span class="lp-disp lp-demo-cat">Telur</span>
+                  <span class="lp-status-tag lp-status-det">Terdeteksi</span>
+                </div>
+                <p class="lp-demo-desc">Disebut sebagai kemungkinan jejak: peralatan produksi juga memproses telur.</p>
+              </div>
+
+              <div class="lp-demo-row lp-r4" role="listitem">
+                <img class="lp-demo-icon" src="/app/static/icons/status-review.svg" width="20" height="20" alt="">
+                <div class="lp-demo-head">
+                  <span class="lp-disp lp-demo-cat">Susu</span>
+                  <span class="lp-status-tag lp-status-rev">Perlu dicek</span>
+                </div>
+                <p class="lp-demo-desc">Pantulan membuat tulisan terbaca “<code class="lp-mono">su5u bubuk</code>”. Mirip “susu”, kemiripan 0,88.</p>
+              </div>
+
+              <div class="lp-demo-row lp-r5" role="listitem">
+                <img class="lp-demo-icon" src="/app/static/icons/status-not-found.svg" width="20" height="20" alt="">
+                <div class="lp-demo-head">
+                  <span class="lp-disp lp-demo-cat">Lima kelompok lain</span>
+                  <span class="lp-status-tag lp-status-nf">Tidak ditemukan</span>
+                </div>
+                <p class="lp-demo-desc">Tidak ada istilahnya pada teks yang terbaca. Ini bukan jaminan.</p>
+              </div>
+            </div>
+
+            <div class="lp-demo-foot">
+              <span>Peragaan memakai label fiktif dan hasil contoh.</span>
+              <label for="ulang" class="lp-replay-btn">Ulangi pemindaian</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APA ITU LABELCERDAS -->
+    <section id="apa-itu" class="lp-sec">
+      <div class="lp-wrap lp-split">
+        <div>
+          <h2 class="lp-disp lp-h2">LabelCerdas membaca. Anda yang memutuskan.</h2>
+        </div>
+        <div class="lp-prose">
+          <p>
+            Foto bagian komposisi atau keterangan alergen pada kemasan. LabelCerdas membaca tulisannya, mencari istilah alergen termasuk nama turunannya seperti kasein, whey, dan laktosa, lalu menandainya langsung pada foto.
+          </p>
+          <div class="lp-ruled-list">
+            <div class="lp-ruled-item">
+              <h3 class="lp-disp lp-ruled-title">Tahan salah baca</h3>
+              <p>Tulisan pada kemasan sering terpantul, miring, atau sangat kecil. Pencocokan mendekati (fuzzy matching) tetap mengenali “<code class="lp-mono">su5u</code>” sebagai kemungkinan “susu”.</p>
+            </div>
+            <div class="lp-ruled-item">
+              <h3 class="lp-disp lp-ruled-title">Ragu berarti diperiksa</h3>
+              <p>Bila tidak yakin, LabelCerdas menandai “Perlu dicek”, tidak diam. Kami memilih lebih banyak peringatan daripada satu alergen yang terlewat.</p>
+            </div>
+            <div class="lp-ruled-item">
+              <h3 class="lp-disp lp-ruled-title">Mengikuti aturan label Indonesia</h3>
+              <p>Kelompok alergennya mengacu pada Peraturan BPOM tentang Label Pangan Olahan, dengan nama dalam bahasa Indonesia dan Inggris.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALERGEN -->
+    <section id="alergen" class="lp-sec lp-sec-alt">
+      <div class="lp-wrap">
+        <div class="lp-split">
+          <div>
+            <h2 class="lp-disp lp-h2">Apa itu alergen pangan?</h2>
+          </div>
+          <div class="lp-prose">
+            <p>
+              Alergen pangan adalah zat dalam makanan, umumnya protein, yang dapat memicu reaksi sistem kekebalan pada orang yang alergi terhadapnya. Reaksinya beragam, dari gatal dan ruam hingga gangguan napas yang perlu pertolongan segera.
+            </p>
+            <p>
+              Pada sebagian penderita, jumlah yang sangat kecil pun bisa memicu reaksi. Satu kata yang terlewat di label bisa berarti.
+            </p>
+            <p>
+              Masalahnya, satu alergen sering tertulis dengan banyak nama. Susu bisa muncul sebagai kasein, whey, laktosa, atau mentega. Di situlah membaca label menjadi melelahkan.
+            </p>
+
+            <h3 class="lp-disp lp-h3">Kelompok alergen pada label pangan olahan</h3>
+            <p class="lp-muted">
+              Ringkasan awam dari Peraturan BPOM No. 31 Tahun 2018, sebagaimana diubah dengan No. 20 Tahun 2021. Kolom kanan berisi nama yang sering tertulis di komposisi.
+            </p>
+
+            <div class="lp-table-wrap">
+              <table class="lp-bpom-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Kelompok</th>
+                    <th scope="col">Nama yang sering tertulis di komposisi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Serealia mengandung gluten</td>
+                    <td>gandum, tepung terigu, rye, barley (jelai), oat, spelt, malt</td>
+                  </tr>
+                  <tr>
+                    <td>Telur</td>
+                    <td>putih telur, kuning telur, albumin, mayones</td>
+                  </tr>
+                  <tr>
+                    <td>Ikan</td>
+                    <td>tuna, salmon, teri, kaldu ikan, saus ikan, minyak ikan</td>
+                  </tr>
+                  <tr>
+                    <td>Krustasea dan moluska</td>
+                    <td>udang, kepiting, lobster, tiram, terasi, ebi</td>
+                  </tr>
+                  <tr>
+                    <td>Kacang tanah</td>
+                    <td>kacang tanah, selai kacang, bumbu kacang, minyak kacang tanah</td>
+                  </tr>
+                  <tr>
+                    <td>Kedelai</td>
+                    <td>kedelai, tempe, tahu, kecap, tauco, lesitin kedelai</td>
+                  </tr>
+                  <tr>
+                    <td>Susu, termasuk laktosa</td>
+                    <td>susu bubuk, kasein, whey, laktosa, mentega, keju</td>
+                  </tr>
+                  <tr>
+                    <td>Kacang pohon</td>
+                    <td>almond, kenari, mede, hazelnut, pistachio, makadamia, pecan</td>
+                  </tr>
+                  <tr>
+                    <td>Sulfit</td>
+                    <td>natrium metabisulfit, sulfur dioksida, kode INS 220 sampai 228</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="lp-footnote">
+              Sulfit wajib dicantumkan mulai 10 mg/kg (dihitung sebagai SO₂) pada produk siap konsumsi. Kadarnya tidak bisa dipastikan dari teks, sehingga LabelCerdas hanya menandai kata yang tertulis. Versi awal LabelCerdas belum mencakup moluska. Periksa teks resmi peraturan untuk ketentuan lengkap.
+            </p>
+
+            <h3 class="lp-disp lp-h3">Cara label menyatakan alergen</h3>
+            <p>
+              Aturan mewajibkan bahan alergen ditulis dengan huruf tebal pada daftar bahan. Produk yang dibuat dengan peralatan yang sama dengan produk beralergen juga harus menyatakannya.
+            </p>
+            <p class="lp-muted">
+              LabelCerdas ikut membaca pernyataan semacam ini dan menandainya sebagai kemungkinan jejak, bukan bahan utama.
+            </p>
+
+            <div class="lp-cues-grid">
+              <div class="lp-mini-sheet">“Mengandung alergen, lihat daftar bahan yang dicetak tebal.”</div>
+              <div class="lp-mini-sheet">“Diproduksi menggunakan peralatan yang juga memproses (nama alergen).”</div>
+              <div class="lp-mini-sheet">“Mungkin mengandung (nama alergen).”</div>
+              <div class="lp-mini-sheet">“Dapat mengandung (nama alergen).”</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARA KERJA -->
+    <section id="cara-kerja" class="lp-sec">
+      <div class="lp-wrap">
+        <div class="lp-steps-header">
+          <h2 class="lp-disp lp-h2">Dari foto ke penanda, enam langkah.</h2>
+          <p>
+            Kita ikuti satu frasa, “susu bubuk”, yang tertutup pantulan cahaya. Semua angka di bawah adalah contoh.
+          </p>
+        </div>
+
+        <div class="lp-steps-list">
+          <div class="lp-step-row">
+            <div class="lp-disp lp-step-num">1</div>
+            <div class="lp-step-text">
+              <h3 class="lp-disp lp-step-title">Foto label</h3>
+              <p>Ambil foto bagian komposisi dan keterangan alergen.</p>
+            </div>
+            <div class="lp-step-sample">
+              <span class="lp-glare-wrap"><strong>susu bubuk</strong><span class="lp-glare-streak" aria-hidden="true"></span></span>
+              <span class="lp-step-sample-caption">Sebagian tulisan tertutup pantulan.</span>
+            </div>
+          </div>
+
+          <div class="lp-step-row">
+            <div class="lp-disp lp-step-num">2</div>
+            <div class="lp-step-text">
+              <h3 class="lp-disp lp-step-title">Rapikan citra</h3>
+              <p>Pantulan diredam dan kemiringan diluruskan sebelum dibaca.</p>
+            </div>
+            <div class="lp-step-sample">
+              Kemiringan 4° diluruskan menjadi 0°.
+            </div>
+          </div>
+
+          <div class="lp-step-row">
+            <div class="lp-disp lp-step-num">3</div>
+            <div class="lp-step-text">
+              <h3 class="lp-disp lp-step-title">Baca teks</h3>
+              <p>Mesin OCR (PaddleOCR dan EasyOCR dibandingkan) mengubah gambar menjadi teks beserta tingkat keyakinannya.</p>
+            </div>
+            <div class="lp-step-sample">
+              <code class="lp-mono">su5u bubuk</code>
+              <span class="lp-step-sample-caption">Keyakinan membaca: 0,71.</span>
+            </div>
+          </div>
+
+          <div class="lp-step-row">
+            <div class="lp-disp lp-step-num">4</div>
+            <div class="lp-step-text">
+              <h3 class="lp-disp lp-step-title">Temukan bagian komposisi</h3>
+              <p>Teks komposisi dan pernyataan alergen dipisahkan dari bagian lain, seperti nilai gizi dan alamat produsen.</p>
+            </div>
+            <div class="lp-step-sample">
+              <code class="lp-mono">komposisi: tepung terigu, gula, su5u bubuk, lesitin kedelai</code>
+            </div>
+          </div>
+
+          <div class="lp-step-row">
+            <div class="lp-disp lp-step-num">5</div>
+            <div class="lp-step-text">
+              <h3 class="lp-disp lp-step-title">Cocokkan dengan kamus</h3>
+              <p>Setiap frasa dicari di kamus alergen. Yang tidak persis sama dihitung kemiripannya, dengan salah baca yang lazim (5 menjadi s) dimaklumi.</p>
+            </div>
+            <div class="lp-step-sample">
+              <code class="lp-mono">su5u bubuk ≈ susu bubuk</code>
+              <span class="lp-step-sample-caption">Kemiripan 0,88. Di bawah batas pasti 0,90, jadi hasilnya belum dianggap pasti.</span>
+            </div>
+          </div>
+
+          <div class="lp-step-row">
+            <div class="lp-disp lp-step-num">6</div>
+            <div class="lp-step-text">
+              <h3 class="lp-disp lp-step-title">Tandai hasilnya</h3>
+              <p>Hasil ditandai pada foto dengan salah satu dari tiga status.</p>
+            </div>
+            <div class="lp-step-sample">
+              <span style="display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--lp-rev-fg);">
+                <img src="/app/static/icons/status-review.svg" width="20" height="20" alt="">
+                Susu, Perlu dicek
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIGA STATUS -->
+    <section class="lp-sec" style="padding-top:0;">
+      <div class="lp-wrap">
+        <h2 class="lp-disp lp-h2">Tiga status. Satu aturan: tidak ditemukan bukan berarti tidak ada.</h2>
+
+        <div class="lp-tiers-grid">
+          <div class="lp-tier-col lp-tier-det">
+            <img class="lp-tier-icon" src="/app/static/icons/status-detected.svg" width="40" height="40" alt="">
+            <h3 class="lp-disp lp-tier-title">Terdeteksi</h3>
+            <p>Istilah alergen tertulis jelas pada label, dan tulisan itu terbaca dengan yakin.</p>
+          </div>
+
+          <div class="lp-tier-col lp-tier-rev">
+            <img class="lp-tier-icon" src="/app/static/icons/status-review.svg" width="40" height="40" alt="">
+            <h3 class="lp-disp lp-tier-title">Perlu dicek</h3>
+            <p>Ada kata yang mirip istilah alergen, atau tulisannya kurang jelas terbaca. Periksa sendiri bagian itu pada label.</p>
+          </div>
+
+          <div class="lp-tier-col lp-tier-nf">
+            <img class="lp-tier-icon" src="/app/static/icons/status-not-found.svg" width="40" height="40" alt="">
+            <h3 class="lp-disp lp-tier-title">Tidak ditemukan</h3>
+            <p>Tidak ada istilah alergen pada teks yang berhasil dibaca. Ini bukan jaminan.</p>
+          </div>
+        </div>
+
+        <p class="lp-tiers-note">
+          Ketiganya dibedakan dengan bentuk, tulisan, dan urutan tampil, tidak hanya dengan warna.
+        </p>
+      </div>
+    </section>
+
+    <!-- BATASAN (PITA GELAP TUNGGAL #0E1B4D) -->
+    <section id="batasan" class="lp-dark-band">
+      <div class="lp-wrap">
+        <h2 class="lp-disp lp-dark-h2">Alat bantu, bukan jaminan.</h2>
+
+        <div class="lp-dark-cols">
+          <div class="lp-dark-col">
+            <h3 class="lp-disp">Yang tidak bisa dilakukan LabelCerdas</h3>
+            <ul class="lp-dark-list">
+              <li>Mendeteksi risiko kontaminasi silang yang tidak tertulis di label.</li>
+              <li>Memastikan kadar. Sulfit hanya wajib dicantumkan mulai 10 mg/kg, tetapi angka itu tidak bisa dipastikan dari teks.</li>
+              <li>Membaca dengan baik foto yang buram, berpantulan, atau terpotong. Hasilnya bisa meleset.</li>
+              <li>Memberi saran medis. Untuk alergi berat, tanyakan kepada dokter.</li>
+            </ul>
+          </div>
+
+          <div class="lp-dark-col">
+            <h3 class="lp-disp">Agar hasilnya lebih baik</h3>
+            <ul class="lp-dark-list">
+              <li>Foto bagian komposisi dan keterangan alergen, tidak seluruh kemasan.</li>
+              <li>Cari cahaya yang merata. Miringkan kemasan bila ada pantulan.</li>
+              <li>Dekatkan sampai tulisan terkecil terlihat jelas di layar.</li>
+              <li>Arahkan kamera tegak lurus ke label, terutama pada kemasan melengkung.</li>
+              <li>Foto ulang bila banyak hasil bertanda “Perlu dicek” karena tulisan kurang terbaca.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="lp-dark-closing">Untuk alergi berat, label asli tetap pegangan utama.</p>
+      </div>
+    </section>
+
+    <!-- TANYA JAWAB -->
+    <section id="tanya-jawab" class="lp-sec">
+      <div class="lp-wrap lp-split">
+        <div>
+          <h2 class="lp-disp lp-h2">Tanya jawab</h2>
+        </div>
+        <div class="lp-faq-list">
+          <details class="lp-faq-item">
+            <summary>
+              <span>Apakah LabelCerdas menjamin produk cocok untuk saya?</span>
+              <span class="lp-faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="lp-faq-body">
+              <p>Tidak. LabelCerdas hanya menandai istilah alergen yang tertulis dan terbaca. Istilah yang belum ada di kamus, tulisan yang terpotong, dan kontaminasi silang yang tidak tertulis bisa terlewat. Baca selalu label asli.</p>
+            </div>
+          </details>
+
+          <details class="lp-faq-item">
+            <summary>
+              <span>Apa arti “Perlu dicek”?</span>
+              <span class="lp-faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="lp-faq-body">
+              <p>Ada kata yang mirip istilah alergen, atau tulisannya kurang jelas terbaca. LabelCerdas memilih memperingatkan daripada melewatkan, jadi periksa bagian itu langsung pada label.</p>
+            </div>
+          </details>
+
+          <details class="lp-faq-item">
+            <summary>
+              <span>Apakah foto saya disimpan?</span>
+              <span class="lp-faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="lp-faq-body">
+              <p>Rancangan aplikasinya memproses foto di memori, tidak menyimpannya, dan tidak mengirimnya ke layanan pihak ketiga.</p>
+            </div>
+          </details>
+
+          <details class="lp-faq-item">
+            <summary>
+              <span>Label berbahasa apa yang dikenali?</span>
+              <span class="lp-faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="lp-faq-body">
+              <p>Bahasa Indonesia dan Inggris. Kamusnya memuat istilah kedua bahasa, misalnya susu dan milk, terigu dan wheat.</p>
+            </div>
+          </details>
+
+          <details class="lp-faq-item">
+            <summary>
+              <span>Alergen apa yang belum dikenali?</span>
+              <span class="lp-faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="lp-faq-body">
+              <p>Versi awal belum mencakup moluska. Alergen di luar daftar peraturan juga tidak dicari.</p>
+            </div>
+          </details>
+
+          <details class="lp-faq-item">
+            <summary>
+              <span>Siapa di balik LabelCerdas?</span>
+              <span class="lp-faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="lp-faq-body">
+              <p>Proyek penelitian mahasiswa Ilmu Komputer, Universitas Negeri Medan (Kelompok 2). Saat ini masih prototipe, dan hasil evaluasi akurasinya belum dipublikasikan.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- AJAKAN AKHIR -->
+    <section class="lp-sec lp-sec-alt lp-cta-sec">
+      <div class="lp-wrap lp-cta-box">
+        <div>
+          <h2 class="lp-disp lp-h2">Pindai label pertama Anda.</h2>
+          <p class="lp-cta-note">Prototipe penelitian. Hasilnya penapis awal, bukan keputusan akhir.</p>
+        </div>
+        <div>
+          <a class="lp-btn-primary" href="/pindai">Buka aplikasi</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="lp-footer">
+    <div class="lp-wrap lp-footer-grid">
+      <div>
+        <div class="lp-disp lp-footer-brand">LabelCerdas</div>
+        <p>Proyek penelitian mahasiswa Ilmu Komputer, Universitas Negeri Medan (Kelompok 2). Contoh pada halaman ini fiktif.</p>
+      </div>
+      <div>
+        <p>
+          <strong>Pernyataan Batasan:</strong> LabelCerdas hanyalah alat bantu penapis awal, bukan jaminan produk bebas alergen. Sistem dapat keliru akibat derau visual, teks terpotong, kesalahan baca OCR, atau istilah yang belum ada di kamus, dan tidak dapat mendeteksi risiko kontaminasi silang yang tidak tertulis di label. Pengguna dengan alergi serius wajib membaca label asli dan berkonsultasi dengan tenaga medis.
+        </p>
+        <p>
+          Rujukan: Peraturan BPOM No. 31 Tahun 2018 tentang Label Pangan Olahan, sebagaimana diubah dengan Peraturan BPOM No. 20 Tahun 2021.
+        </p>
+      </div>
+    </div>
+  </footer>
+</div>

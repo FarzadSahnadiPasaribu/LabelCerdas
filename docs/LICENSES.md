@@ -23,6 +23,13 @@ Verified directly from installed package metadata (`uv.lock`, 2026-11-23).
 | mypy | 2.4.1 | MIT |
 | jiwer | 4.0.0 | Apache-2.0 |
 
+## Self-Hosted Webfonts (`app/static/fonts/` & `static/fonts/`)
+- **Archivo Variable (`archivo-latin-variable.woff2`):** Copyright Omnibus-Type, SIL Open Font License 1.1 (OFL-1.1).
+- **IBM Plex Mono (`ibm-plex-mono-latin-*.woff2`):** Copyright IBM Corp., SIL Open Font License 1.1 (OFL-1.1).
+- **Fraunces (`fraunces-latin-*.woff2`):** Copyright Undercase Type, SIL Open Font License 1.1 (OFL-1.1).
+- **Instrument Sans (`instrument-sans-latin-*.woff2`):** Copyright Instrument & Rodrigo Fuenzalida, SIL Open Font License 1.1 (OFL-1.1).
+- **JetBrains Mono (`jetbrains-mono-latin-*.woff2`):** Copyright JetBrains s.r.o., SIL Open Font License 1.1 (OFL-1.1).
+
 ## Dataset Licenses (§8.5)
 - **Local packaging photos (`source="local"`):** owned by the team; must not contain faces/people.
 - **Open Food Facts (`source="off"`):** database under ODbL, images generally CC BY-SA (verify per-image license on OFF before public redistribution).
