@@ -1,6 +1,6 @@
 """Cross-platform task runner (Windows-friendly equivalent of the Makefile).
 
-Usage: python tasks.py <setup|check|test-ocr|app|synth|data-validate|experiments>
+Usage: python tasks.py <setup|check|test-ocr|app|synth|data-validate|experiments|landing-data>
 """
 
 from __future__ import annotations
@@ -122,6 +122,19 @@ def experiments() -> None:
         )
 
 
+def landing_data() -> None:
+    run(*UV, "run", "python", "-m", "app.ui.landing.build_data")
+    for rel_src, rel_dst in (
+        ("app/static/landing/landing.js", "static/landing/landing.js"),
+        ("app/static/scanner/viewer.js", "static/scanner/viewer.js"),
+    ):
+        src_p = Path(rel_src)
+        if src_p.is_file():
+            dst_p = Path(rel_dst)
+            dst_p.parent.mkdir(parents=True, exist_ok=True)
+            dst_p.write_bytes(src_p.read_bytes())
+
+
 TASKS = {
     "setup": setup,
     "check": check,
@@ -130,6 +143,7 @@ TASKS = {
     "synth": synth,
     "data-validate": data_validate,
     "experiments": experiments,
+    "landing-data": landing_data,
 }
 
 if __name__ == "__main__":

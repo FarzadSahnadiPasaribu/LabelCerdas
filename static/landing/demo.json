@@ -1,0 +1,249 @@
+{
+  "default_slider_t": 0.8,
+  "slider_min": 0.7,
+  "slider_max": 0.95,
+  "slider_step": 0.01,
+  "short_len": 5,
+  "ocr_conf_low": 0.6,
+  "samples": [
+    {
+      "id": "wafer",
+      "tab": "Wafer vanila",
+      "meta": "Wafer krim vanila, 120 g (contoh label fiktif)",
+      "total_groups": 9,
+      "segments": [
+        {
+          "bold": "Komposisi: "
+        },
+        {
+          "id": "m1",
+          "cat": "gluten",
+          "cat_label": "Gluten",
+          "clean_text": "tepung terigu",
+          "lexicon_term": "tepung terigu",
+          "has_glare": false,
+          "ambiguous": false,
+          "statement": "CONTAINS",
+          "conf_clean": 0.96
+        },
+        {
+          "text": ", gula, minyak nabati (sawit), "
+        },
+        {
+          "id": "m2",
+          "cat": "susu",
+          "cat_label": "Susu",
+          "clean_text": "susu bubuk",
+          "lexicon_term": "susu bubuk",
+          "has_glare": true,
+          "glare_ocr": "su5u",
+          "glare_display": "su5u bubuk",
+          "glare_lexicon_term": "susu",
+          "sim_glare": 0.875,
+          "conf_glare": 0.74,
+          "conf_clean": 0.95,
+          "ambiguous": false,
+          "statement": "CONTAINS"
+        },
+        {
+          "text": ", "
+        },
+        {
+          "id": "m3",
+          "cat": "kedelai",
+          "cat_label": "Kedelai",
+          "clean_text": "lesitin kedelai",
+          "lexicon_term": "lesitin kedelai",
+          "has_glare": false,
+          "ambiguous": false,
+          "statement": "CONTAINS",
+          "conf_clean": 0.95
+        },
+        {
+          "text": ", garam, pengembang (natrium bikarbonat), perisa vanila. "
+        },
+        {
+          "bold": "Mengandung alergen, lihat daftar bahan yang dicetak tebal. "
+        },
+        {
+          "text": "Diproduksi menggunakan peralatan yang juga memproses "
+        },
+        {
+          "id": "m4",
+          "cat": "telur",
+          "cat_label": "Telur",
+          "clean_text": "telur",
+          "lexicon_term": "telur",
+          "has_glare": false,
+          "ambiguous": false,
+          "statement": "MAY_CONTAIN",
+          "conf_clean": 0.94
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    {
+      "id": "mi_ayam",
+      "tab": "Mi instan",
+      "meta": "Mi instan rasa ayam bawang, 75 g (contoh label fiktif)",
+      "total_groups": 9,
+      "segments": [
+        {
+          "bold": "Komposisi mi: "
+        },
+        {
+          "id": "m1",
+          "cat": "gluten",
+          "cat_label": "Gluten",
+          "clean_text": "tepung terigu",
+          "lexicon_term": "tepung terigu",
+          "has_glare": false,
+          "ambiguous": false,
+          "statement": "CONTAINS",
+          "conf_clean": 0.97
+        },
+        {
+          "text": ", minyak nabati, garam, pengatur keasaman. "
+        },
+        {
+          "bold": "Bumbu: "
+        },
+        {
+          "text": "gula, garam, "
+        },
+        {
+          "id": "m2",
+          "cat": "kedelai",
+          "cat_label": "Kedelai",
+          "clean_text": "kecap manis",
+          "lexicon_term": "kecap manis",
+          "has_glare": true,
+          "glare_ocr": "kecaq",
+          "glare_display": "kecaq manis",
+          "glare_lexicon_term": "kecap",
+          "sim_glare": 0.8,
+          "conf_glare": 0.72,
+          "conf_clean": 0.95,
+          "ambiguous": false,
+          "statement": "CONTAINS"
+        },
+        {
+          "text": ", bawang putih, "
+        },
+        {
+          "id": "m3",
+          "cat": "susu",
+          "cat_label": "Susu",
+          "clean_text": "perisa susu",
+          "lexicon_term": "perisa susu",
+          "has_glare": false,
+          "ambiguous": true,
+          "statement": "CONTAINS",
+          "conf_clean": 0.93
+        },
+        {
+          "text": ", bubuk lada."
+        }
+      ]
+    },
+    {
+      "id": "selai_kacang",
+      "tab": "Selai kacang",
+      "meta": "Selai kacang panggang lembut, 200 g (contoh label fiktif)",
+      "total_groups": 9,
+      "segments": [
+        {
+          "bold": "Komposisi: "
+        },
+        {
+          "id": "m1",
+          "cat": "kacang_tanah",
+          "cat_label": "Kacang tanah",
+          "clean_text": "kacang tanah",
+          "lexicon_term": "kacang tanah",
+          "has_glare": false,
+          "ambiguous": false,
+          "statement": "CONTAINS",
+          "conf_clean": 0.97
+        },
+        {
+          "text": " panggang (82%), gula aren, minyak nabati, "
+        },
+        {
+          "id": "m2",
+          "cat": "susu",
+          "cat_label": "Susu",
+          "clean_text": "kasein",
+          "lexicon_term": "kasein",
+          "has_glare": true,
+          "glare_ocr": "kasen",
+          "glare_display": "kasen",
+          "glare_lexicon_term": "kasein",
+          "sim_glare": 0.8333,
+          "conf_glare": 0.75,
+          "conf_clean": 0.95,
+          "ambiguous": false,
+          "statement": "CONTAINS"
+        },
+        {
+          "text": ", garam. "
+        },
+        {
+          "bold": "Informasi alergen: "
+        },
+        {
+          "text": "Dapat mengandung "
+        },
+        {
+          "id": "m3",
+          "cat": "kacang_pohon",
+          "cat_label": "Kacang pohon",
+          "clean_text": "kacang pohon",
+          "lexicon_term": "kacang pohon",
+          "has_glare": false,
+          "ambiguous": false,
+          "statement": "MAY_CONTAIN",
+          "conf_clean": 0.94
+        },
+        {
+          "text": " (almond, mede)."
+        }
+      ]
+    },
+    {
+      "id": "teh_melati",
+      "tab": "Teh melati",
+      "meta": "Teh hijau melati celup, 50 g (contoh label fiktif)",
+      "total_groups": 9,
+      "segments": [
+        {
+          "bold": "Komposisi: "
+        },
+        {
+          "text": "daun teh hijau (85%), "
+        },
+        {
+          "id": "m1",
+          "cat": null,
+          "cat_label": null,
+          "clean_text": "bunga melati",
+          "lexicon_term": null,
+          "has_glare": true,
+          "glare_ocr": "me1ati",
+          "glare_display": "bunga me1ati",
+          "glare_lexicon_term": "",
+          "sim_glare": 0.0,
+          "conf_glare": 0.76,
+          "conf_clean": 0.96,
+          "ambiguous": false,
+          "statement": "CONTAINS"
+        },
+        {
+          "text": " (15%). Simpan di tempat sejuk dan kering."
+        }
+      ]
+    }
+  ]
+}

@@ -1,43 +1,50 @@
-"""Design tokens, WCAG 2.1 contrast math, and minimal scoped CSS for LabelCerdas UI."""
+"""Design tokens, WCAG 2.1 contrast math, and unified CSS for LabelCerdas `/pindai` (Step I3).
+
+Cohesive with the Landing Page (`D2` / `A11`): Archivo variable + IBM Plex Mono, crisp paper
+`#F1F3EE`, label sheet `#FCFCF9`, ink `#13201B`, cobalt `#2340C7`, terracotta `#B3261A`,
+amber `#7A4F00`, and neutral stone `#55605A` (never green or checkmarks on NOT_FOUND).
+"""
 
 from __future__ import annotations
 
 import colorsys
 
-# Warm Editorial Label Instrument tokens (no pure #000000 or #FFFFFF; zero green on NOT_FOUND).
 LIGHT_TOKENS: dict[str, str] = {
-    "bg_paper": "#F7F4EE",
-    "bg_surface": "#FBF9F5",
-    "ink_primary": "#1F2430",
-    "ink_secondary": "#4A5160",
-    "rule_hairline": "#E2DDD3",
-    "border_control": "#888276",
-    "accent_brand": "#2B3A67",
-    "accent_brand_hover": "#1E2A4F",
-    "detected_fg": "#B3361E",
-    "detected_badge_fg": "#9E2B16",
-    "detected_wash": "#F9EAE6",
-    "review_fg": "#7D5006",
-    "review_pill_bg": "#E9B949",
-    "review_wash": "#FBF2DC",
-    "not_found_fg": "#545B68",
-    "not_found_wash": "#EFECE4",
-    "warn_bg": "#FBF2DC",
-    "warn_border": "#7D5006",
-    "warn_fg": "#5E3B02",
+    "bg_paper": "#F1F3EE",
+    "bg_paper_2": "#E6EAE2",
+    "bg_surface": "#FCFCF9",
+    "ink_primary": "#13201B",
+    "ink_secondary": "#44514B",
+    "ink_dim": "#4E5B55",
+    "rule_hairline": "#C5CDC2",
+    "border_control": "#6E7A73",
+    "accent_brand": "#2340C7",
+    "accent_brand_hover": "#1A319E",
+    "accent_tint": "#E4E9FB",
+    "detected_fg": "#B3261A",
+    "detected_badge_fg": "#8F1D14",
+    "detected_wash": "#FFD3C8",
+    "review_fg": "#7A4F00",
+    "review_pill_bg": "#FFE27A",
+    "review_wash": "#FFF3C4",
+    "not_found_fg": "#55605A",
+    "not_found_wash": "#E6EAE2",
+    "warn_bg": "#FFF3C4",
+    "warn_border": "#7A4F00",
+    "warn_fg": "#4F3300",
 }
 
 DARK_TOKENS: dict[str, str] = {
-    "bg_paper": "#1C2026",
-    "bg_surface": "#242932",
-    "ink_primary": "#EAE5DC",
-    "ink_secondary": "#B4B9C4",
-    "rule_hairline": "#343B47",
-    "border_control": "#7D8594",
-    "accent_brand": "#9BB1EE",
-    "detected_fg": "#F0826C",
-    "review_fg": "#ECC05F",
-    "not_found_fg": "#ABB2BF",
+    "bg_paper": "#161E1B",
+    "bg_surface": "#1F2925",
+    "ink_primary": "#EBF0EC",
+    "ink_secondary": "#B6C2BA",
+    "rule_hairline": "#32403A",
+    "border_control": "#7B8A83",
+    "accent_brand": "#9CB0FF",
+    "detected_fg": "#FF9385",
+    "review_fg": "#FFD466",
+    "not_found_fg": "#AEBBB4",
 }
 
 
@@ -70,7 +77,11 @@ def contrast_ratio(fg_hex: str, bg_hex: str) -> float:
 def is_green_hue(hex_color: str) -> bool:
     """Return True if a color falls in a noticeable green hue band (forbidden on NOT_FOUND)."""
     clean = hex_color.strip().lstrip("#")
-    r, g, b = int(clean[0:2], 16) / 255.0, int(clean[2:4], 16) / 255.0, int(clean[4:6], 16) / 255.0
+    r, g, b = (
+        int(clean[0:2], 16) / 255.0,
+        int(clean[2:4], 16) / 255.0,
+        int(clean[4:6], 16) / 255.0,
+    )
     hue, sat, _val = colorsys.rgb_to_hsv(r, g, b)
     deg = hue * 360.0
     return sat >= 0.18 and 75.0 <= deg <= 175.0
@@ -81,14 +92,31 @@ def audited_contrast_pairs() -> list[tuple[str, str, str, float]]:
     t = LIGHT_TOKENS
     d = DARK_TOKENS
     return [
-        ("Tinta utama pada kertas hangat", t["ink_primary"], t["bg_paper"], 4.5),
-        ("Tinta utama pada permukaan panel", t["ink_primary"], t["bg_surface"], 4.5),
-        ("Teks sekunder pada kertas hangat", t["ink_secondary"], t["bg_paper"], 4.5),
-        ("Teks sekunder pada permukaan panel", t["ink_secondary"], t["bg_surface"], 4.5),
-        ("Aksen biru tinta pada kertas", t["accent_brand"], t["bg_paper"], 4.5),
-        ("Teks tombol utama pada aksen biru tinta", t["bg_surface"], t["accent_brand"], 4.5),
+        ("Tinta utama pada kertas (#F1F3EE)", t["ink_primary"], t["bg_paper"], 4.5),
+        ("Tinta utama pada kertas sekunder (#E6EAE2)", t["ink_primary"], t["bg_paper_2"], 4.5),
+        ("Tinta utama pada lembaran label (#FCFCF9)", t["ink_primary"], t["bg_surface"], 4.5),
+        ("Teks sekunder pada kertas", t["ink_secondary"], t["bg_paper"], 4.5),
+        ("Teks sekunder pada kertas sekunder", t["ink_secondary"], t["bg_paper_2"], 4.5),
+        ("Teks sekunder pada lembaran label", t["ink_secondary"], t["bg_surface"], 4.5),
+        (
+            "Teks redup ('Alergen saya' tidak terpilih) pada kertas",
+            t["ink_dim"],
+            t["bg_paper"],
+            4.5,
+        ),
+        (
+            "Teks redup ('Alergen saya' tidak terpilih) pada kertas sekunder",
+            t["ink_dim"],
+            t["bg_paper_2"],
+            4.5,
+        ),
+        ("Aksen kobalt pada kertas", t["accent_brand"], t["bg_paper"], 4.5),
+        ("Aksen kobalt pada latar sorot (#E4E9FB)", t["accent_brand"], t["accent_tint"], 4.5),
+        ("Tinta utama pada latar sorot (#E4E9FB)", t["ink_primary"], t["accent_tint"], 4.5),
+        ("Teks tombol utama pada aksen kobalt", t["bg_surface"], t["accent_brand"], 4.5),
+        ("Teks tombol utama saat hover (#1A319E)", t["bg_surface"], t["accent_brand_hover"], 4.5),
         ("Ikon & label Terdeteksi pada kertas", t["detected_fg"], t["bg_paper"], 4.5),
-        ("Ikon & label Terdeteksi pada permukaan", t["detected_fg"], t["bg_surface"], 4.5),
+        ("Ikon & label Terdeteksi pada lembaran", t["detected_fg"], t["bg_surface"], 4.5),
         (
             "Teks lencana Terdeteksi pada latar lembut",
             t["detected_badge_fg"],
@@ -96,19 +124,20 @@ def audited_contrast_pairs() -> list[tuple[str, str, str, float]]:
             4.5,
         ),
         ("Ikon & garis Perlu dicek pada kertas", t["review_fg"], t["bg_paper"], 4.5),
-        ("Ikon & garis Perlu dicek pada permukaan", t["review_fg"], t["bg_surface"], 4.5),
-        ("Tinta utama pada lencana oker (#E9B949)", t["ink_primary"], t["review_pill_bg"], 4.5),
+        ("Ikon & garis Perlu dicek pada lembaran", t["review_fg"], t["bg_surface"], 4.5),
+        ("Tinta utama pada lencana kuning (#FFE27A)", t["ink_primary"], t["review_pill_bg"], 4.5),
         ("Teks peringatan kualitas pada latar peringatan", t["warn_fg"], t["warn_bg"], 4.5),
         ("Ikon & teks Tidak ditemukan pada kertas", t["not_found_fg"], t["bg_paper"], 4.5),
-        ("Ikon & teks Tidak ditemukan pada permukaan", t["not_found_fg"], t["bg_surface"], 4.5),
+        ("Ikon & teks Tidak ditemukan pada lembaran", t["not_found_fg"], t["bg_surface"], 4.5),
         ("Batas kontrol UI pada kertas (WCAG 1.4.11)", t["border_control"], t["bg_paper"], 3.0),
-        ("Cincin fokus keyboard pada kertas", t["accent_brand"], t["bg_paper"], 3.0),
-        ("Mode gelap opsional: teks utama pada latar", d["ink_primary"], d["bg_paper"], 4.5),
-        ("Mode gelap opsional: teks sekunder pada latar", d["ink_secondary"], d["bg_paper"], 4.5),
-        ("Mode gelap opsional: Terdeteksi pada permukaan", d["detected_fg"], d["bg_surface"], 4.5),
-        ("Mode gelap opsional: Perlu dicek pada permukaan", d["review_fg"], d["bg_surface"], 4.5),
+        ("Batas kontrol UI pada kertas sekunder", t["border_control"], t["bg_paper_2"], 3.0),
+        ("Cincin fokus keyboard kobalt pada kertas", t["accent_brand"], t["bg_paper"], 3.0),
+        ("Mode gelap cadangan: teks utama pada latar", d["ink_primary"], d["bg_paper"], 4.5),
+        ("Mode gelap cadangan: teks sekunder pada latar", d["ink_secondary"], d["bg_paper"], 4.5),
+        ("Mode gelap cadangan: Terdeteksi pada permukaan", d["detected_fg"], d["bg_surface"], 4.5),
+        ("Mode gelap cadangan: Perlu dicek pada permukaan", d["review_fg"], d["bg_surface"], 4.5),
         (
-            "Mode gelap opsional: Tidak ditemukan pada permukaan",
+            "Mode gelap cadangan: Tidak ditemukan pada permukaan",
             d["not_found_fg"],
             d["bg_surface"],
             4.5,
@@ -117,62 +146,27 @@ def audited_contrast_pairs() -> list[tuple[str, str, str, float]]:
 
 
 def build_css() -> str:
-    """Return minimal, scoped CSS using custom properties (no wildcard font resets)."""
+    """Return scoped CSS for `/pindai` with zero HTML-like sequences inside CSS comments."""
     t = LIGHT_TOKENS
-    return f"""
-<style>
+    css_body = f"""
 @font-face {{
-    font-family: 'Fraunces';
-    src: url('app/static/fonts/fraunces-latin-600-normal.woff2') format('woff2');
-    font-weight: 600;
+    font-family: 'Archivo';
+    src: url('/app/static/fonts/archivo-latin-variable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
     font-style: normal;
     font-display: swap;
 }}
 @font-face {{
-    font-family: 'Fraunces';
-    src: url('app/static/fonts/fraunces-latin-700-normal.woff2') format('woff2');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-}}
-@font-face {{
-    font-family: 'Instrument Sans';
-    src: url('app/static/fonts/instrument-sans-latin-400-normal.woff2') format('woff2');
+    font-family: 'IBM Plex Mono';
+    src: url('/app/static/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
 }}
 @font-face {{
-    font-family: 'Instrument Sans';
-    src: url('app/static/fonts/instrument-sans-latin-500-normal.woff2') format('woff2');
-    font-weight: 500;
-    font-style: normal;
-    font-display: swap;
-}}
-@font-face {{
-    font-family: 'Instrument Sans';
-    src: url('app/static/fonts/instrument-sans-latin-600-normal.woff2') format('woff2');
-    font-weight: 600;
-    font-style: normal;
-    font-display: swap;
-}}
-@font-face {{
-    font-family: 'Instrument Sans';
-    src: url('app/static/fonts/instrument-sans-latin-700-normal.woff2') format('woff2');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-}}
-@font-face {{
-    font-family: 'JetBrains Mono';
-    src: url('app/static/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}}
-@font-face {{
-    font-family: 'JetBrains Mono';
-    src: url('app/static/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+    font-family: 'IBM Plex Mono';
+    src: url('/app/static/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
     font-weight: 500;
     font-style: normal;
     font-display: swap;
@@ -180,12 +174,16 @@ def build_css() -> str:
 
 :root {{
     --lc-paper: {t["bg_paper"]};
+    --lc-paper-2: {t["bg_paper_2"]};
     --lc-surface: {t["bg_surface"]};
     --lc-ink: {t["ink_primary"]};
     --lc-ink-muted: {t["ink_secondary"]};
+    --lc-ink-dim: {t["ink_dim"]};
     --lc-rule: {t["rule_hairline"]};
     --lc-border: {t["border_control"]};
     --lc-brand: {t["accent_brand"]};
+    --lc-brand-hover: {t["accent_brand_hover"]};
+    --lc-brand-tint: {t["accent_tint"]};
     --lc-detected: {t["detected_fg"]};
     --lc-detected-badge: {t["detected_badge_fg"]};
     --lc-detected-wash: {t["detected_wash"]};
@@ -197,9 +195,13 @@ def build_css() -> str:
     --lc-warn-bg: {t["warn_bg"]};
     --lc-warn-border: {t["warn_border"]};
     --lc-warn-fg: {t["warn_fg"]};
-    --lc-serif: 'Fraunces', Georgia, Cambria, serif;
-    --lc-sans: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
-    --lc-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
+    --lc-sans: 'Archivo', 'Segoe UI', system-ui, sans-serif;
+    --lc-mono: 'IBM Plex Mono', 'Cascadia Mono', Consolas, monospace;
+    --t-fast: 140ms;
+    --t-base: 240ms;
+    --t-slow: 480ms;
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --ease-inout: cubic-bezier(0.6, 0, 0.2, 1);
 }}
 
 .stApp {{
@@ -209,24 +211,104 @@ def build_css() -> str:
 }}
 
 [data-testid="stHeader"] {{
-    background-color: var(--lc-paper);
+    background-color: transparent;
+}}
+
+[data-testid="stSidebar"] {{
+    display: none;
 }}
 
 [data-testid="stMainBlockContainer"],
 .block-container {{
-    max-width: 1120px;
-    padding-top: 4.5rem !important;
-    padding-bottom: 3rem;
+    max-width: 1200px;
+    padding-top: 2.6rem !important;
+    padding-bottom: 3.5rem;
 }}
 
-/* Accessible touch targets (>= 44px) and visible keyboard focus ring */
+.lc-disp {{
+    font-family: var(--lc-sans);
+    font-stretch: 68%;
+    font-weight: 800;
+    font-variation-settings: "wdth" 68, "wght" 800;
+    letter-spacing: -0.02em;
+    color: var(--lc-ink);
+    margin: 0;
+}}
+
+.lc-mono {{
+    font-family: var(--lc-mono);
+    font-size: 0.9em;
+}}
+
+/* Bespoke 24px geometric allergen pictograms via CSS mask + currentColor (L6 / A5) */
+.lc-ico {{
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    background-color: currentColor;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+}}
+.lc-ico-gluten {{
+    -webkit-mask-image: url('/app/static/icons/allergen/gluten.svg');
+    mask-image: url('/app/static/icons/allergen/gluten.svg');
+}}
+.lc-ico-telur {{
+    -webkit-mask-image: url('/app/static/icons/allergen/telur.svg');
+    mask-image: url('/app/static/icons/allergen/telur.svg');
+}}
+.lc-ico-ikan {{
+    -webkit-mask-image: url('/app/static/icons/allergen/ikan.svg');
+    mask-image: url('/app/static/icons/allergen/ikan.svg');
+}}
+.lc-ico-krustasea {{
+    -webkit-mask-image: url('/app/static/icons/allergen/krustasea.svg');
+    mask-image: url('/app/static/icons/allergen/krustasea.svg');
+}}
+.lc-ico-moluska {{
+    -webkit-mask-image: url('/app/static/icons/allergen/moluska.svg');
+    mask-image: url('/app/static/icons/allergen/moluska.svg');
+}}
+.lc-ico-kacang_tanah {{
+    -webkit-mask-image: url('/app/static/icons/allergen/kacang_tanah.svg');
+    mask-image: url('/app/static/icons/allergen/kacang_tanah.svg');
+}}
+.lc-ico-kedelai {{
+    -webkit-mask-image: url('/app/static/icons/allergen/kedelai.svg');
+    mask-image: url('/app/static/icons/allergen/kedelai.svg');
+}}
+.lc-ico-susu {{
+    -webkit-mask-image: url('/app/static/icons/allergen/susu.svg');
+    mask-image: url('/app/static/icons/allergen/susu.svg');
+}}
+.lc-ico-kacang_pohon {{
+    -webkit-mask-image: url('/app/static/icons/allergen/kacang_pohon.svg');
+    mask-image: url('/app/static/icons/allergen/kacang_pohon.svg');
+}}
+.lc-ico-sulfit {{
+    -webkit-mask-image: url('/app/static/icons/allergen/sulfit.svg');
+    mask-image: url('/app/static/icons/allergen/sulfit.svg');
+}}
+
+/* Accessible touch targets (>= 44px) and visible focus rings */
 .stButton > button,
 .stDownloadButton > button {{
     min-height: 48px;
     font-family: var(--lc-sans);
     font-size: 1rem;
     font-weight: 600;
-    letter-spacing: 0.005em;
+    transition:
+        transform var(--t-fast) var(--ease-out),
+        background-color var(--t-fast) var(--ease-out);
+}}
+.stButton > button:active,
+.stDownloadButton > button:active {{
+    transform: scale(0.985);
 }}
 .stButton > button[kind="primary"] {{
     background-color: var(--lc-brand);
@@ -234,142 +316,287 @@ def build_css() -> str:
     color: var(--lc-surface);
 }}
 .stButton > button[kind="primary"]:hover {{
-    background-color: {t["accent_brand_hover"]};
-    border-color: {t["accent_brand_hover"]};
+    background-color: var(--lc-brand-hover);
+    border-color: var(--lc-brand-hover);
     color: var(--lc-surface);
 }}
 
+a:focus-visible,
 button:focus-visible,
 [role="button"]:focus-visible,
 input:focus-visible,
 select:focus-visible,
-summary:focus-visible {{
-    outline: 2px solid var(--lc-brand) !important;
+summary:focus-visible,
+[tabindex]:focus-visible {{
+    outline: 3px solid var(--lc-brand) !important;
     outline-offset: 2px !important;
 }}
 
-/* Back-to-home link on /pindai */
-.lc-back-nav {{
-    margin-bottom: 0.5rem;
+/* Permanent 1-line top disclaimer strip + Cohesive Header (A11) */
+.lc-top-strip {{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 8px;
+    padding: 8px 14px;
+    background-color: var(--lc-paper-2);
+    border: 1px solid var(--lc-rule);
+    border-radius: 4px;
+    color: var(--lc-ink);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin-bottom: 0.75rem;
 }}
-.lc-back-home {{
+
+.lc-shared-header {{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-bottom: 12px;
+    margin-bottom: 1.25rem;
+    border-bottom: 2px solid var(--lc-ink);
+}}
+.lc-brand-link {{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    text-decoration: none !important;
+    color: var(--lc-ink) !important;
+}}
+.lc-brand-word {{
+    font-size: 28px;
+    line-height: 1;
+}}
+.lc-header-links {{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+}}
+.lc-nav-link {{
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding: 4px 2px;
-    font-family: var(--lc-sans);
-    font-size: 0.92rem;
-    font-weight: 600;
+    padding: 6px 4px;
     color: var(--lc-brand) !important;
+    font-weight: 600;
+    font-size: 0.96rem;
     text-decoration: underline !important;
     text-underline-offset: 4px;
 }}
-.lc-back-home:hover {{
+.lc-nav-link:hover {{
     color: var(--lc-ink) !important;
 }}
 
-/* Permanent 1-line top disclaimer strip (cannot be dismissed) */
-.lc-top-strip {{
+/* Guided 3-Step Stepper (A2: Foto -> Periksa -> Hasil) */
+.lc-stepper {{
     display: flex;
-    align-items: baseline;
+    flex-wrap: wrap;
     gap: 8px;
-    padding: 8px 12px;
-    background-color: var(--lc-surface);
-    border-top: 1px solid var(--lc-rule);
-    border-bottom: 1px solid var(--lc-rule);
-    color: var(--lc-ink-muted);
-    font-family: var(--lc-sans);
-    font-size: 0.875rem;
-    line-height: 1.4;
-    margin-bottom: 1.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem 0;
 }}
-.lc-top-strip strong {{
-    color: var(--lc-ink);
+.lc-step-pill {{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--lc-rule);
+    background-color: var(--lc-paper-2);
+    color: var(--lc-ink-muted);
+    font-size: 0.92rem;
     font-weight: 600;
-    white-space: nowrap;
+}}
+.lc-step-pill.is-done {{
+    border-color: var(--lc-border);
+    background-color: var(--lc-surface);
+    color: var(--lc-ink);
+}}
+.lc-step-pill[aria-current="step"] {{
+    border-color: var(--lc-brand);
+    background-color: var(--lc-brand);
+    color: var(--lc-surface);
+}}
+.lc-step-num {{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background-color: rgba(19, 32, 27, 0.08);
+}}
+.lc-step-pill[aria-current="step"] .lc-step-num {{
+    background-color: rgba(252, 252, 249, 0.22);
 }}
 
-/* Editorial header */
+/* Masthead & Empty-state copy */
 .lc-masthead {{
-    margin-bottom: 1.75rem;
-    padding-bottom: 1.1rem;
-    border-bottom: 1.5px solid var(--lc-ink);
-}}
-.lc-kicker {{
-    font-family: var(--lc-sans);
-    font-size: 0.78rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: var(--lc-ink-muted);
-    margin-bottom: 0.25rem;
+    margin-bottom: 1.15rem;
 }}
 .lc-title {{
-    font-family: var(--lc-serif);
-    font-size: clamp(1.85rem, 3.2vw, 2.45rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.12;
-    color: var(--lc-ink);
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    line-height: 0.98;
     margin: 0 0 0.35rem 0;
 }}
 .lc-subtitle {{
-    font-family: var(--lc-sans);
-    font-size: 1.02rem;
-    line-height: 1.45;
+    font-size: 1.04rem;
+    line-height: 1.48;
     color: var(--lc-ink-muted);
     margin: 0;
-    max-width: 62ch;
+    max-width: 66ch;
 }}
 
-/* Concise photo tips strip */
-.lc-tips {{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 18px;
-    padding: 10px 0 6px 0;
-    color: var(--lc-ink-muted);
-    font-family: var(--lc-sans);
-    font-size: 0.9rem;
+/* Sample Gallery Cards (A1) */
+.lc-sample-card {{
+    background-color: var(--lc-surface);
+    border: 1px solid var(--lc-border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
 }}
-.lc-tips span::before {{
-    content: "• ";
+.lc-sample-badge {{
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background-color: var(--lc-brand-tint);
     color: var(--lc-brand);
-    font-weight: 700;
+    margin-bottom: 4px;
 }}
-
-/* Section headings with editorial rhythm */
-.lc-section-head {{
-    font-family: var(--lc-serif);
-    font-size: 1.3rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
+.lc-sample-title {{
+    font-weight: 700;
+    font-size: 0.98rem;
     color: var(--lc-ink);
-    margin: 0.25rem 0 0.65rem 0;
-    padding-bottom: 0.4rem;
-    border-bottom: 1px solid var(--lc-ink);
+    margin: 0 0 4px 0;
 }}
-.lc-subkicker {{
-    font-family: var(--lc-sans);
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+.lc-sample-desc {{
+    font-size: 0.86rem;
+    line-height: 1.4;
     color: var(--lc-ink-muted);
-    margin: 1.1rem 0 0.35rem 0;
+    margin: 0;
 }}
 
-/* Pre-result image quality alert (S4: shown BEFORE results when quality is poor) */
+/* Instant Quality Precheck Meters (A3) */
+.lc-precheck-card {{
+    background-color: var(--lc-surface);
+    border: 1.5px solid var(--lc-ink);
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin-bottom: 1rem;
+}}
+.lc-meter-grid {{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 10px 0 12px 0;
+}}
+.lc-meter-item {{
+    padding: 10px 12px;
+    border-radius: 5px;
+    border: 1px solid var(--lc-rule);
+    background-color: var(--lc-paper);
+}}
+.lc-meter-item.is-warn {{
+    background-color: var(--lc-warn-bg);
+    border-color: var(--lc-warn-border);
+}}
+.lc-meter-label {{
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--lc-ink-muted);
+}}
+.lc-meter-val {{
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--lc-ink);
+    margin-top: 2px;
+}}
+.lc-precheck-advice {{
+    padding: 10px 12px;
+    border-left: 3px solid var(--lc-brand);
+    background-color: var(--lc-paper-2);
+    border-radius: 3px;
+    font-size: 0.95rem;
+    color: var(--lc-ink);
+    margin: 0;
+}}
+.lc-precheck-advice.is-warn {{
+    border-left-color: var(--lc-warn-border);
+    background-color: var(--lc-warn-bg);
+    color: var(--lc-warn-fg);
+}}
+
+/* Processing Scanline Over Photo + CLS-0 Skeleton (A4) */
+.lc-scan-photo-wrap {{
+    position: relative;
+    overflow: hidden;
+    border: 1.5px solid var(--lc-ink);
+    border-radius: 6px;
+    background-color: var(--lc-surface);
+    max-height: 320px;
+}}
+.lc-scan-photo-wrap img {{
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    max-height: 316px;
+}}
+.lc-scan-beam {{
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(35, 64, 199, 0) 0%, rgba(35, 64, 199, 0.14) 100%);
+    border-bottom: 2.5px solid var(--lc-brand);
+    animation: lcPhotoScan 2.6s var(--ease-inout) infinite;
+}}
+.lc-skeleton-box {{
+    min-height: 316px;
+    border: 1px solid var(--lc-rule);
+    border-radius: 6px;
+    background-color: var(--lc-surface);
+    padding: 16px;
+}}
+.lc-skel-bar {{
+    height: 18px;
+    border-radius: 4px;
+    background-color: var(--lc-paper-2);
+    margin-bottom: 12px;
+}}
+
+@keyframes lcPhotoScan {{
+    0% {{ transform: translateY(-95%); opacity: 0.9; }}
+    85% {{ transform: translateY(0%); opacity: 0.95; }}
+    100% {{ transform: translateY(0%); opacity: 0.2; }}
+}}
+@keyframes lcFadeUp {{
+    from {{ opacity: 0; transform: translateY(8px); }}
+    to {{ opacity: 1; transform: translateY(0); }}
+}}
+
+/* Quality & Warning Banner before results (S4 / A10) */
 .lc-quality-banner {{
     background-color: var(--lc-warn-bg);
-    border: 1px solid var(--lc-warn-border);
-    border-radius: 4px;
+    border: 1.5px solid var(--lc-warn-border);
+    border-radius: 5px;
     padding: 12px 16px;
-    margin: 1.25rem 0 1.5rem 0;
+    margin: 0.75rem 0 1.15rem 0;
     color: var(--lc-warn-fg);
-    font-family: var(--lc-sans);
-    font-size: 0.96rem;
-    line-height: 1.5;
+    font-size: 0.95rem;
+    line-height: 1.48;
 }}
 .lc-quality-title {{
     display: flex;
@@ -380,11 +607,252 @@ summary:focus-visible {{
     margin-bottom: 4px;
 }}
 .lc-quality-list {{
-    margin: 4px 0 0 24px;
+    margin: 4px 0 0 22px;
     padding: 0;
 }}
 
-/* Neutral empty-detection notice (S1: never green, never reassuring) */
+/* Interactive Bidirectional Result Viewer (A5) */
+.lc-viewer-root {{
+    margin-top: 0.5rem;
+    margin-bottom: 1.25rem;
+}}
+.lc-v-chips {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}}
+.lc-v-chip {{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1.5px solid var(--lc-border);
+    background-color: var(--lc-surface);
+    color: var(--lc-ink);
+    font-family: var(--lc-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        transform var(--t-fast) var(--ease-out),
+        background-color var(--t-fast) var(--ease-out),
+        border-color var(--t-fast) var(--ease-out);
+}}
+.lc-v-chip:hover {{
+    border-color: var(--lc-brand);
+}}
+.lc-v-chip:active {{
+    transform: scale(0.98);
+}}
+.lc-v-chip.is-active,
+.lc-v-chip[aria-pressed="true"] {{
+    background-color: var(--lc-brand);
+    border-color: var(--lc-brand);
+    color: var(--lc-surface);
+}}
+.lc-v-chip-det {{ border-color: var(--lc-detected); }}
+.lc-v-chip-rev {{ border-color: var(--lc-review); border-style: dashed; }}
+
+.lc-v-grid {{
+    display: grid;
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: 28px;
+    align-items: start;
+}}
+.lc-section-head-row {{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 14px;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--lc-ink);
+}}
+.lc-section-head {{
+    font-size: 1.55rem;
+    line-height: 1.05;
+}}
+.lc-why-link {{
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: var(--lc-brand) !important;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}}
+
+.lc-v-layer-seg {{
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}}
+.lc-v-layer-btn {{
+    min-height: 44px;
+    padding: 5px 10px;
+    border: 1px solid var(--lc-border);
+    border-radius: 5px;
+    background-color: var(--lc-surface);
+    color: var(--lc-ink);
+    font-family: var(--lc-sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}}
+.lc-v-layer-btn.is-active,
+.lc-v-layer-btn[aria-pressed="true"] {{
+    background-color: var(--lc-brand);
+    border-color: var(--lc-brand);
+    color: var(--lc-surface);
+}}
+
+.lc-legend {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+    padding: 4px 0 10px 0;
+    font-size: 0.86rem;
+    color: var(--lc-ink-muted);
+}}
+.lc-legend-item {{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--lc-ink);
+    font-weight: 600;
+}}
+
+.lc-v-canvas-wrap {{
+    position: relative;
+    overflow: hidden;
+    background-color: var(--lc-surface);
+    border: 1.5px solid var(--lc-ink);
+    border-radius: 5px;
+    touch-action: none;
+    cursor: grab;
+}}
+.lc-v-canvas-wrap:active {{
+    cursor: grabbing;
+}}
+.lc-v-transform {{
+    position: relative;
+    transform-origin: center center;
+    transition: transform var(--t-fast) var(--ease-out);
+}}
+.lc-v-img {{
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    pointer-events: none;
+}}
+.lc-v-svg {{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}}
+.lc-v-box-group {{
+    cursor: pointer;
+}}
+
+.lc-v-toolbar {{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}}
+.lc-v-zoom-group,
+.lc-v-nav-group {{
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}}
+.lc-v-tool-btn {{
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 11px;
+    border: 1px solid var(--lc-border);
+    border-radius: 5px;
+    background-color: var(--lc-surface);
+    color: var(--lc-ink);
+    font-family: var(--lc-sans);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+}}
+.lc-v-tool-btn:hover {{
+    border-color: var(--lc-brand);
+    background-color: var(--lc-brand-tint);
+}}
+.lc-v-zoom-lbl {{
+    font-size: 0.85rem;
+    color: var(--lc-ink-muted);
+    padding: 0 4px;
+}}
+
+/* Evidence Drawer (Laci bukti) */
+.lc-v-drawer {{
+    margin-top: 10px;
+    padding: 12px 14px;
+    background-color: var(--lc-surface);
+    border: 1.5px solid var(--lc-ink);
+    border-radius: 5px;
+}}
+.lc-v-drawer-empty {{
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--lc-ink-muted);
+}}
+.lc-v-drawer-head {{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--lc-rule);
+}}
+.lc-v-drawer-title {{
+    font-size: 1rem;
+    color: var(--lc-ink);
+}}
+.lc-v-drawer-grid {{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 14px;
+    margin: 0;
+}}
+.lc-v-drawer-cell dt {{
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--lc-ink-muted);
+}}
+.lc-v-drawer-cell dd {{
+    margin: 2px 0 0 0;
+    font-size: 0.92rem;
+    color: var(--lc-ink);
+}}
+
+/* Status Ribbon Rows */
+.lc-subkicker {{
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--lc-ink-muted);
+    margin: 0.8rem 0 0.35rem 0;
+}}
 .lc-neutral-notice {{
     display: flex;
     align-items: flex-start;
@@ -394,49 +862,57 @@ summary:focus-visible {{
     border: 1px solid var(--lc-rule);
     border-radius: 4px;
     color: var(--lc-ink);
-    font-family: var(--lc-sans);
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     line-height: 1.48;
-    margin-bottom: 0.9rem;
+    margin-bottom: 0.85rem;
 }}
-
-/* Editorial status ribbon: hairline-divided rows, NOT stacked rounded cards */
 .lc-ribbon {{
     border-top: 1px solid var(--lc-rule);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
 }}
 .lc-row {{
     display: grid;
-    grid-template-columns: 24px 1fr auto;
-    column-gap: 12px;
+    grid-template-columns: 22px 1fr auto;
+    column-gap: 10px;
     row-gap: 3px;
     align-items: start;
-    padding: 12px 4px;
+    padding: 11px 6px;
     border-bottom: 1px solid var(--lc-rule);
-    font-family: var(--lc-sans);
-    animation: lcFadeUp 190ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    border-radius: 4px;
+    animation: lcFadeUp var(--t-base) var(--ease-out) both;
+    transition: background-color var(--t-fast) var(--ease-out);
+}}
+.lc-row-interactive {{
+    cursor: pointer;
+}}
+.lc-row-interactive:hover,
+.lc-row.is-active {{
+    background-color: var(--lc-brand-tint);
 }}
 .lc-row-icon {{
     padding-top: 2px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }}
 .lc-row-name {{
-    font-size: 1.02rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
     font-weight: 600;
     color: var(--lc-ink);
-    line-height: 1.35;
+    line-height: 1.32;
+}}
+.lc-row-name .lc-ico {{
+    color: var(--lc-brand);
 }}
 .lc-row-reason {{
     grid-column: 2 / -1;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     color: var(--lc-ink-muted);
     line-height: 1.45;
 }}
 .lc-code {{
     font-family: var(--lc-mono);
-    font-size: 0.85rem;
+    font-size: 0.86rem;
     background-color: var(--lc-surface);
     border: 1px solid var(--lc-rule);
     padding: 1px 5px;
@@ -447,20 +923,17 @@ summary:focus-visible {{
     display: inline-block;
     font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     background-color: var(--lc-brand);
     color: var(--lc-surface);
     padding: 2px 6px;
     border-radius: 3px;
     margin-right: 6px;
-    vertical-align: middle;
 }}
 
-/* Status badges: distinct contrast-verified tokens, never green */
 .lc-badge {{
-    font-family: var(--lc-sans);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -484,38 +957,53 @@ summary:focus-visible {{
     border: 1px solid var(--lc-rule);
 }}
 
-/* Image legend matching SVG shapes */
-.lc-legend {{
+/* Summary Copy Button & Action Strip (A8) */
+.lc-copy-wrap {{
     display: flex;
     flex-wrap: wrap;
-    gap: 10px 18px;
     align-items: center;
-    padding: 8px 0 10px 0;
-    border-bottom: 1px solid var(--lc-rule);
-    margin-bottom: 12px;
-    font-family: var(--lc-sans);
-    font-size: 0.86rem;
-    color: var(--lc-ink-muted);
+    gap: 10px 14px;
+    margin: 0.5rem 0;
 }}
-.lc-legend-item {{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+.lc-copy-btn {{
+    min-height: 48px;
+    padding: 10px 18px;
+    border: 1.5px solid var(--lc-ink);
+    border-radius: 6px;
+    background-color: var(--lc-surface);
     color: var(--lc-ink);
-    font-weight: 500;
+    font-family: var(--lc-sans);
+    font-size: 0.98rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        transform var(--t-fast) var(--ease-out),
+        background-color var(--t-fast) var(--ease-out);
+}}
+.lc-copy-btn:hover {{
+    background-color: var(--lc-brand-tint);
+    border-color: var(--lc-brand);
+    color: var(--lc-brand);
+}}
+.lc-copy-btn:active {{
+    transform: scale(0.98);
+}}
+.lc-copy-status {{
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--lc-brand);
 }}
 
-/* Evidence row list (replaces cramped mobile spreadsheet) */
+/* Evidence List */
 .lc-ev-list {{
     border-top: 1px solid var(--lc-rule);
-    margin-top: 0.5rem;
-    margin-bottom: 1.5rem;
+    margin-top: 0.4rem;
+    margin-bottom: 1rem;
 }}
 .lc-ev-item {{
-    padding: 10px 2px;
+    padding: 9px 2px;
     border-bottom: 1px solid var(--lc-rule);
-    font-family: var(--lc-sans);
-    font-size: 0.93rem;
+    font-size: 0.92rem;
     line-height: 1.45;
 }}
 .lc-ev-top {{
@@ -530,53 +1018,48 @@ summary:focus-visible {{
     color: var(--lc-ink);
 }}
 .lc-ev-score {{
-    font-variant-numeric: tabular-nums;
-    font-size: 0.84rem;
+    font-family: var(--lc-mono);
+    font-size: 0.82rem;
     color: var(--lc-ink-muted);
 }}
 .lc-ev-match {{
-    margin-top: 3px;
+    margin-top: 2px;
     color: var(--lc-ink-muted);
 }}
 
-/* Signature single motion: scanline overlay while OCR processes (transform + opacity only) */
-.lc-scan-wrap {{
-    position: relative;
-    overflow: hidden;
-    border: 1px solid var(--lc-rule);
+/* Researcher Mode Warning Banner (A7) */
+.lc-researcher-warn {{
+    padding: 10px 14px;
+    background-color: var(--lc-warn-bg);
+    border-left: 4px solid var(--lc-warn-border);
     border-radius: 4px;
-    background-color: var(--lc-surface);
-    padding: 14px 16px;
-    margin: 0.75rem 0 1rem 0;
-}}
-.lc-scan-beam {{
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 2px;
-    background-color: var(--lc-brand);
-    opacity: 0.85;
-    animation: lcScanBeam 1.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
-}}
-@keyframes lcScanBeam {{
-    0% {{ transform: translateY(0px); opacity: 0.25; }}
-    50% {{ transform: translateY(44px); opacity: 0.9; }}
-    100% {{ transform: translateY(0px); opacity: 0.25; }}
-}}
-@keyframes lcFadeUp {{
-    from {{ opacity: 0; transform: translateY(6px); }}
-    to {{ opacity: 1; transform: translateY(0); }}
+    color: var(--lc-warn-fg);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
 }}
 
-/* Mobile (max-width 899px): stack Status Ribbon BEFORE Highlighted Image to preserve FR-APP-03 */
-@media (max-width: 899px) {{
-    .st-key-lc_results_split > div[data-testid="stHorizontalBlock"] {{
+/* Footer Disclaimer */
+.lc-footer {{
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--lc-ink);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--lc-ink-muted);
+}}
+.lc-footer strong {{
+    color: var(--lc-ink);
+}}
+
+/* Mobile: stack Status Penapisan Alergen BEFORE Photo per FR-APP-03 */
+@media (max-width: 920px) {{
+    .lc-v-grid {{
+        display: flex;
         flex-direction: column-reverse;
     }}
-    .lc-top-strip {{
-        flex-direction: column;
-        gap: 2px;
+    .lc-meter-grid,
+    .lc-v-drawer-grid {{
+        grid-template-columns: 1fr;
     }}
     .lc-row {{
         grid-template-columns: 22px 1fr;
@@ -588,27 +1071,13 @@ summary:focus-visible {{
     }}
 }}
 
-/* Permanent footer with full verbatim FR-OUT-03 disclaimer */
-.lc-footer {{
-    margin-top: 2.75rem;
-    padding-top: 1.25rem;
-    border-top: 1.5px solid var(--lc-ink);
-    font-family: var(--lc-sans);
-    font-size: 0.88rem;
-    line-height: 1.55;
-    color: var(--lc-ink-muted);
-}}
-.lc-footer strong {{
-    color: var(--lc-ink);
-}}
-
-/* Strict respect for prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {{
     .lc-row,
-    .lc-scan-beam {{
+    .lc-scan-beam,
+    .lc-v-transform {{
         animation: none !important;
         transition: none !important;
     }}
 }}
-</style>
 """
+    return f"<style>{css_body}</style>"

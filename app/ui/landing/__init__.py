@@ -17,10 +17,12 @@ LANDING_TOKENS: dict[str, str] = {
     "label_sheet": "#FCFCF9",
     "ink": "#13201B",
     "ink_2": "#44514B",
+    "ink_dim": "#4E5B55",
     "rule": "#C5CDC2",
     "border_ui": "#6E7A73",
     "cobalt": "#2340C7",
     "cobalt_hover": "#1A319E",
+    "cobalt_tint": "#E4E9FB",
     "dark_band": "#0E1B4D",
     "dark_band_muted": "#C9D2EA",
     "footer_muted": "#C4CEC8",
@@ -34,6 +36,11 @@ LANDING_TOKENS: dict[str, str] = {
 
 
 def render_landing_page() -> None:
-    """Inject scoped landing styles and semantic HTML via `st.html(Path)`."""
+    """Inject scoped landing styles and interactive HTML (`unsafe_allow_javascript=True`).
+
+    Safety note (documented in `docs/DECISIONS.md`): `LANDING_HTML_PATH` is a static
+    repository-authored template that loads `/app/static/landing/landing.js`. Never
+    interpolate user input, query parameters, or OCR strings into this HTML.
+    """
     st.html(LANDING_CSS_PATH)
-    st.html(LANDING_HTML_PATH)
+    st.html(LANDING_HTML_PATH, unsafe_allow_javascript=True)

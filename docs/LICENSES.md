@@ -30,6 +30,10 @@ Verified directly from installed package metadata (`uv.lock`, 2026-11-23).
 - **Instrument Sans (`instrument-sans-latin-*.woff2`):** Copyright Instrument & Rodrigo Fuenzalida, SIL Open Font License 1.1 (OFL-1.1).
 - **JetBrains Mono (`jetbrains-mono-latin-*.woff2`):** Copyright JetBrains s.r.o., SIL Open Font License 1.1 (OFL-1.1).
 
+## Self-Hosted Custom Icons & Synthetic Samples (`app/static/icons/`, `app/static/samples/`)
+- **Status icons, 10 allergen pictograms (`allergen/*.svg`), and `photo-guide.svg`:** Original geometric vector artwork authored in-repository for LabelCerdas (same license as repository; zero external icon packs).
+- **Synthetic gallery samples (`sample_1..4_*.png`):** Deterministically rendered in-repository via OpenCV (`app/ui/samples.py`, marked `CONTOH FIKTIF`); zero third-party or AI-generated imagery.
+
 ## Dataset Licenses (§8.5)
 - **Local packaging photos (`source="local"`):** owned by the team; must not contain faces/people.
 - **Open Food Facts (`source="off"`):** database under ODbL, images generally CC BY-SA (verify per-image license on OFF before public redistribution).

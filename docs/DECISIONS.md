@@ -35,7 +35,7 @@ running uv. Not needed on a normal machine.
 ## D5 — Repo location
 Repo root is `d:\pengenalanpola\labelcerdas` (team choice).
 
-## D6 � Phase 1 matching assumptions (2026-11-23)
+## D6 — Phase 1 matching assumptions (2026-11-23)
 - **Fuzzy matching is per single token against single-token lexicon entries.** Multi-token fuzzy
   would make `sosu skim` match `susu skim` (plain sim 0.889 -> REVIEW), contradicting Appendix G
   row 2 (plain mode must give NOT_FOUND). Consequence: typos inside multi-word terms are only
@@ -58,7 +58,8 @@ Repo root is `d:\pengenalanpola\labelcerdas` (team choice).
 - Known limitation (for the team to extend the seed): plural/inflected forms such as `eggs` are not
   matched (4-char terms need an exact or near-exact match).
 
-## D7 � Phase 2 OCR verification & Windows workarounds (2026-11-23)
+
+## D7 — Phase 2 OCR verification & Windows workarounds (2026-11-23)
 - **Coexistence:** `paddlepaddle==3.3.1`, `paddleocr==3.7.0`, `easyocr==1.7.2`, and `torch==2.15.0`
   install and run together in a single Python 3.12.6 `.venv` on Windows (no split environment needed).
 - **PaddleOCR 3.7.0 API (verified against installed package):**
@@ -75,7 +76,8 @@ Repo root is `d:\pengenalanpola\labelcerdas` (team choice).
   `PADDLE_PDX_CACHE_HOME=D:\ocr-models\paddlex`, `EASYOCR_MODULE_PATH=D:\ocr-models\easyocr`,
   and `TORCH_HOME=D:\ocr-models\torch`.
 
-## D8 � Phase 3 ROI, Analyzer & safety conventions (2026-11-23)
+
+## D8 — Phase 3 ROI, Analyzer & safety conventions (2026-11-23)
 - **Two-column detection (`roi.py`):** a vertical split gutter is accepted only when both left and
   right sides have >= 2 distinct vertically-overlapping rows, gap >= 1.2 * median box height, and
   no box inside the columns' vertical band crosses the split (headers/footers above/below are kept).
@@ -90,7 +92,8 @@ Repo root is `d:\pengenalanpola\labelcerdas` (team choice).
   literals and live `AnalysisResult` outputs to forbid standalone "aman", "bebas alergen", and
   "tidak mengandung alergen" outside the verbatim FR-OUT-03 disclaimer and S1 empty-result message.
 
-## D9 � Phase 4 data & evaluation design (2026-11-23)
+
+## D9 — Phase 4 data & evaluation design (2026-11-23)
 - **Validation-only model/threshold selection:** `run_experiments` picks the best `(engine, preproc)`
   and tunes `(t, t_high, ocr_conf_low)` strictly on `val` records (`tune_thresholds` rejects any
   `split == "test"` record), then freezes and evaluates `test` once (FR-EVAL-07).
@@ -105,7 +108,8 @@ Repo root is `d:\pengenalanpola\labelcerdas` (team choice).
 - **Error analysis:** heuristic initial cause tags from the 8 PRD FR-EVAL-08 labels are assigned
   automatically and saved alongside cropped ROI thumbnails for manual review.
 
-## D10 � Multi-page Landing + Scanner integration & Streamlit pin (2026-11-25)
+
+## D10 — Multi-page Landing + Scanner integration & Streamlit pin (2026-11-25)
 - **Architecture (Opsi A):** `app/main.py` uses `st.navigation([beranda, pindai], position="hidden")`
   so `/` serves the static landing page (`app/pages/beranda.py` -> `app/ui/landing/{landing.css, landing.html}`
   via `st.html(Path)`), and `/pindai` serves the interactive scanner (`app/pages/pindai.py`) with zero
@@ -118,3 +122,30 @@ Repo root is `d:\pengenalanpola\labelcerdas` (team choice).
   and `uv.lock` so `st.html` sanitization and `:has(#lc-landing-root)` container selectors remain deterministic.
 - **Self-hosted fonts:** added SIL OFL 1.1 `Archivo` variable (`wdth` + `wght`) and `IBM Plex Mono`
   (`.woff2`, no new Python/JS runtime dependencies).
+
+
+## D11 — Interactive Landing & Scanner Architecture ("LabelCerdas Hidup", I0–I4, 2026-11-26)
+- **JS execution path & XSS safety:** Both the landing page (`app/ui/landing/__init__.py`) and the
+  bidirectional scanner result viewer (`app/ui/viewer.py`) use `st.html(..., unsafe_allow_javascript=True)`
+  loading static same-origin scripts (`/app/static/landing/landing.js`, `28.8 KB <= 30 KB`, and
+  `/app/static/scanner/viewer.js`, `15.4 KB`) with zero external dependencies or network requests.
+  Risk mitigation: HTML templates are strictly repository-authored; structured viewer data is serialized
+  with `json.dumps(...).replace("<", "\\u003c")` + `html.escape(..., quote=True)` on `data-lc-viewer`,
+  and all dynamic DOM nodes use `textContent` / `createElementNS("http://www.w3.org/2000/svg", ...)`.
+- **Why `st.html` + DOM SVG over `srcdoc` `st.iframe` for A5:** `st.iframe(html_str)` creates a `srcdoc`
+  frame (`origin="null"`) that breaks unified keyboard `Tab` focus across the page, whereas `st.html`
+  keeps chips, keyboard shortcuts (`ArrowLeft`/`ArrowRight`, `+`/`-`/`0`), focus rings, and
+  `aria-live="polite"` in the main document while JS constructs crisp vector `<svg>` polygon overlays.
+- **Fragile Streamlit scroll selector:** In `streamlit==1.67.0`, `[data-testid="stMain"]` is the scroll
+  container (`overflow-y: auto`), not `window`. All `IntersectionObserver` instances (scroll-spy,
+  segmented progress fallback, scrollytelling) resolve `document.querySelector('[data-testid="stMain"]')`
+  with `null` fallback.
+- **In-memory OCR cache & caution guardrails (§1.3, S6):** `InMemoryOcrCache` (`app/ui/pipeline_runner.py`)
+  subclasses `OcrCache` backed solely by `st.session_state["ocr_mem_cache"]` (zero disk writes), enabling
+  instantaneous (`< 10 ms`) re-matching inside `@st.fragment` when toggling between `Standar` (`t=0.80`)
+  and `Lebih hati-hati` (`t=0.75`). Public controls cannot raise `t` above `0.80`; full threshold sliders
+  are isolated inside a collapsed `Mode peneliti` expander requiring explicit opt-in.
+- **Single-source lexicon & parity tests:** `python tasks.py landing-data` (`make landing-data`) compiles
+  `data/lexicon/allergens.yaml` into `static/landing/lexicon.json`, `demo.json`, 10 allergen `.svg`
+  pictograms, and 4 synthetic gallery PNGs; `tests/ui/test_landing.py` verifies YAML↔JSON sync and
+  Node.js↔Python `weighted_similarity` + tier parity across 32 word pairs.
