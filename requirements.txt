@@ -1,0 +1,4 @@
+.
+streamlit>=1.40
+paddlepaddle>=3.0
+paddleocr>=3.0
