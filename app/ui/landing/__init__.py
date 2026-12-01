@@ -6,6 +6,8 @@ from pathlib import Path
 
 import streamlit as st
 
+from app.ui.assets import inline_static_assets
+
 LANDING_DIR = Path(__file__).resolve().parent
 LANDING_CSS_PATH = LANDING_DIR / "landing.css"
 LANDING_HTML_PATH = LANDING_DIR / "landing.html"
@@ -42,5 +44,7 @@ def render_landing_page() -> None:
     repository-authored template that loads `/app/static/landing/landing.js`. Never
     interpolate user input, query parameters, or OCR strings into this HTML.
     """
-    st.html(LANDING_CSS_PATH)
-    st.html(LANDING_HTML_PATH, unsafe_allow_javascript=True)
+    css_text = inline_static_assets(LANDING_CSS_PATH.read_text(encoding="utf-8"))
+    html_text = inline_static_assets(LANDING_HTML_PATH.read_text(encoding="utf-8"))
+    st.html(f"<style>{css_text}</style>")
+    st.html(html_text, unsafe_allow_javascript=True)

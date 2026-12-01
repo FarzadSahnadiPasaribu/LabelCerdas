@@ -10,6 +10,7 @@ import html
 
 import streamlit as st
 
+from app.ui.assets import inline_static_assets
 from app.ui.pipeline_runner import PrecheckReport, StageTimings, format_copyable_summary
 from app.ui.theme import LIGHT_TOKENS
 from labelcerdas.constants import (
@@ -82,7 +83,8 @@ def render_shared_header(*, has_result: bool = False) -> None:
     """Cohesive top navigation matching the Landing Page (`A11`)."""
     how_attrs = 'target="_blank" rel="noopener noreferrer"' if has_result else ""
     st.html(
-        f'<header class="lc-shared-header">'
+        inline_static_assets(
+            f'<header class="lc-shared-header">'
         f'<a class="lc-brand-link" href="/">'
         f'<img src="/app/static/icons/brand-mark.svg" width="26" height="26" alt="">'
         f'<span class="lc-disp lc-brand-word">LabelCerdas</span>'
@@ -90,8 +92,9 @@ def render_shared_header(*, has_result: bool = False) -> None:
         f'<nav class="lc-header-links" aria-label="Navigasi halaman pemindai">'
         f'<a class="lc-nav-link" href="/">Kembali ke beranda</a>'
         f'<a class="lc-nav-link" href="/#cara-kerja" {how_attrs}>Cara kerja</a>'
-        f"</nav>"
-        f"</header>"
+            f"</nav>"
+            f"</header>"
+        )
     )
 
 
@@ -141,7 +144,8 @@ def render_photo_guide_expander() -> None:
     """Foldable photo guide with bespoke SVG Do/Avoid diagram (`A1`)."""
     with st.expander("Panduan memotret kemasan (Lakukan / Hindari)", expanded=False):
         st.html(
-            '<div style="padding:4px 0">'
+            inline_static_assets(
+                '<div style="padding:4px 0">'
             '<img src="/app/static/icons/photo-guide.svg" '
             'alt="Diagram panduan memotret: lakukan foto tegak lurus dan cahaya merata; '
             'hindari pantulan lampu di tengah teks dan kemiringan tajam" '
@@ -149,7 +153,8 @@ def render_photo_guide_expander() -> None:
             '<p style="margin:0;font-size:0.92rem;color:var(--lc-ink-muted)">'
             "Arahkan kamera 10–15 cm tegak lurus ke daftar komposisi. Bila plastik berkilap, "
             "miringkan sedikit agar pantulan lampu bergeser dari huruf."
-            "</p></div>"
+                "</p></div>"
+            )
         )
 
 
@@ -257,13 +262,15 @@ def render_copy_summary_strip(result: AnalysisResult) -> None:
     summary = format_copyable_summary(result)
     summary_attr = html.escape(summary, quote=True)
     st.html(
-        f'<div class="lc-copy-wrap">'
+        inline_static_assets(
+            f'<div class="lc-copy-wrap">'
         f'<button type="button" class="lc-copy-btn" data-lc-copy-btn="1" '
         f'data-lc-summary="{summary_attr}" data-lc-copy-status="lc-copy-live">'
         f"Salin ringkasan</button>"
         f'<span id="lc-copy-live" class="lc-copy-status" aria-live="polite" hidden></span>'
         f"</div>"
-        f'<script src="/app/static/scanner/viewer.js"></script>',
+            f'<script src="/app/static/scanner/viewer.js"></script>'
+        ),
         unsafe_allow_javascript=True,
     )
 

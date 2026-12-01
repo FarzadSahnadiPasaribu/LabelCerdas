@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import colorsys
 
+from app.ui.assets import inline_static_assets
+
 LIGHT_TOKENS: dict[str, str] = {
     "bg_paper": "#F1F3EE",
     "bg_paper_2": "#E6EAE2",
@@ -1080,4 +1082,4 @@ summary:focus-visible,
     }}
 }}
 """
-    return f"<style>{css_body}</style>"
+    return inline_static_assets(f"<style>{css_body}</style>")

@@ -20,6 +20,7 @@ import cv2
 import numpy as np
 import streamlit as st
 
+from app.ui.assets import inline_static_assets
 from labelcerdas.constants import NO_ALLERGEN_MESSAGE, STATEMENT_LABELS
 from labelcerdas.models import AnalysisResult, CategoryResult, MatchType, Statement, Tier
 from labelcerdas.ui_helpers import sort_categories_for_profile
@@ -339,4 +340,4 @@ def render_interactive_results_viewer(
         f'<script src="/app/static/scanner/viewer.js"></script>'
         f"</div>"
     )
-    st.html(viewer_html, unsafe_allow_javascript=True)
+    st.html(inline_static_assets(viewer_html), unsafe_allow_javascript=True)
